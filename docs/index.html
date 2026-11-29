@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Released decision models from different groups share one input-independent offset. The Offset Split reads it off the weights; their average, the Shared Offset, adds +8.8 to +10.5 points to an untouched base with no training.">
+    <meta name="author" content="Quy-Anh Dang, Chris Ngo">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="One Offset, Many Models">
+    <meta property="og:description"
+        content="A weight-space audit of 31 released decision models: what separately trained releases have in common.">
+    <meta property="og:image" content="https://knoveleng.github.io/one-offset/assets/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <title>One Offset, Many Models | A Weight-Space Audit of Decision Models</title>
+    <link rel="stylesheet" href="vendor/katex/katex.min.css">
+    <script defer src="vendor/katex/katex.min.js"></script>
+    <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="topnav" id="topnav">
+        <div class="topnav-inner">
+            <a href="#top" class="topnav-brand">One Offset, Many Models</a>
+            <div class="topnav-links">
+                <a href="#question">Question</a>
+                <a href="#split">Split</a>
+                <a href="#plateau">Plateau</a>
+                <a href="#shared">Shared</a>
+                <a href="#origin">Origin</a>
+                <a href="#beyond">Beyond</a>
+                <a href="#use">Use it</a>
+                <a href="#citation">Cite</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================== Hero ===================== -->
+    <header class="hero" id="top">
+        <h1 class="hero-title">
+            <span class="accent">One Offset, Many Models</span>: A Weight-Space Audit of Decision Models
+        </h1>
+        <div class="authors">
+            <a href="mailto:quyanh.dang@knoveleng.com">Quy-Anh Dang</a>
+            <span class="sep">&middot;</span>
+            <a href="mailto:chris.ngo@knoveleng.com">Chris Ngo</a>
+        </div>
+        <p class="affiliation">Knovel Engineering Lab, Singapore</p>
+
+        <div class="hero-buttons">
+            <!-- arXiv URL: set ARXIV_URL in script.js once the paper is online; until then the button is disabled -->
+            <a href="#" class="btn btn-dark arxiv-link" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+                Paper
+            </a>
+            <a href="https://github.com/knoveleng/one-offset" class="btn btn-dark" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                Code
+            </a>
+            <a href="#citation" class="btn btn-light">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+                BibTeX
+            </a>
+        </div>
+
+        <div class="tldr">
+            <span class="tldr-tag">TL;DR</span>
+            <p>Replace a released decision model's weight update, at every changed matrix, by its mean effect: a
+                <em>constant offset</em> that cannot read the prompt. Across 31 releases from 26 groups, this constant
+                alone reaches a plateau of about +5 to +11 points, the offsets of different groups are
+                <em>interchangeable</em>, and their average, the <strong>Shared Offset</strong>, adds
+                <strong>+8.8 to +10.5</strong> points to an untouched base with no training. What the strongest
+                releases add beyond it is input-dependent and specific to each model.</p>
+        </div>
+
+        <figure class="hero-media">
+            <video autoplay muted loop playsinline preload="auto" poster="assets/summary_poster.png" width="960" height="540"
+                aria-label="Animation: the Offset Split replaces a release's update by one constant; the constant reaches a plateau across 31 releases; the Shared Offset against a fitted label bias">
+                <source src="assets/summary.mp4" type="video/mp4">
+                <img src="assets/one_offset_summary.gif" alt="Animated summary of the paper">
+            </video>
+            <figcaption>The first scene is a toy 2D picture of one matrix; the other two plot the paper's results.
+                <a href="#split">The method&nbsp;&darr;</a></figcaption>
+        </figure>
+    </header>
+
+    <!-- ===================== 1. Question ===================== -->
+    <section class="section" id="question">
+        <div class="container">
+            <p class="eyebrow">The question</p>
+            <h2 class="section-title">Dozens of decision models, and no description of what tuning installed</h2>
+            <p class="lead">Small open language models are now routinely fine-tuned into <em>decision models</em>:
+                given a record (a ticket, a contract clause, a tool call) and a typed question, they return one of a
+                few labels. Many groups publish such models on the same open bases, each with its own data, recipe and
+                benchmark number. A user choosing among them cannot tell whether two releases learned different skills
+                or the same shift. Benchmark scores cannot answer this, and the usual weight-space tools (rank,
+                task arithmetic, steering) do not separate the part of an update that depends on the prompt from the
+                part that does not.</p>
+
+            <div class="stat-grid">
+                <div class="stat"><span class="stat-num">31</span><span class="stat-text">released decision models
+                        from <strong>26 groups</strong>, low-rank adapters and dense fine-tunes alike</span></div>
+                <div class="stat"><span class="stat-num">3</span><span class="stat-text">bases: Qwen3.5-4B,
+                        Qwen3.5-2B, Gemma-4-E4B</span></div>
+                <div class="stat"><span class="stat-num">36 + 1</span><span class="stat-text">benchmarks of the
+                        Decision Index, plus JevBench, read through one prompt</span></div>
+                <div class="stat"><span class="stat-num">12 + 5</span><span class="stat-text">controls: non-decision
+                        fine-tunes of the same bases, and label-only adapters of our own</span></div>
+            </div>
+            <p class="transition">If a release keeps its gain once its update can no longer read the prompt, that gain
+                does not need the prompt.</p>
+        </div>
+    </section>
+
+    <!-- ===================== 2. Split ===================== -->
+    <section class="section section-tint" id="split">
+        <div class="container">
+            <p class="eyebrow">The method</p>
+            <h2 class="section-title">The Offset Split: a steering vector read off the released weights</h2>
+            <figure class="method-fig">
+                <img src="assets/fig_schematic.svg" alt="The Offset Split and the Shared Offset: a decision item and its readout; the split of one changed matrix into Release, Remainder and Offset; the average offset of several releases added to an untouched base">
+                <figcaption>(a) A decision item as every model sees it. (b) At each changed matrix, the
+                    <span class="c-rem">Remainder</span> keeps only the input-dependent part of the update, the
+                    <span class="c-ours">Offset</span> only its constant. (c) The Shared Offset adds the average offset
+                    of several releases to the untouched base.</figcaption>
+            </figure>
+
+            <div class="why-grid">
+                <div class="why-text">
+                    <p>At every position, a changed matrix adds \(\Delta W_k\,x\) to its output, a function of its input
+                        \(x\). Replace \(x\) by its mean \(\bar x_k\) over the tokens of 300 calibration prompts (public
+                        training items, never evaluation items, measured with the release active) and the addition
+                        becomes one constant vector per matrix:</p>
+                    <div class="eq-card">
+                        $$\Delta W_k\,x \;=\; \underbrace{\Delta W_k\,\bar x_k}_{\textbf{offset } b_k} \;+\; \underbrace{\Delta W_k\,(x-\bar x_k)}_{\textbf{input-dependent}}$$
+                    </div>
+                    <p>Four models then differ only in what is added to \(W_k x\) at each changed matrix:</p>
+                    <table class="mini-table">
+                        <thead><tr><th>Model</th><th>Added to \(W_k x\)</th><th>Reads the prompt</th></tr></thead>
+                        <tbody>
+                            <tr><td>Base</td><td>\(0\)</td><td>&ndash;</td></tr>
+                            <tr><td>Release</td><td>\(\Delta W_k\,x\)</td><td>yes</td></tr>
+                            <tr><td class="c-rem">Remainder</td><td>\(\Delta W_k\,(x-\bar x_k)\)</td><td>yes</td></tr>
+                            <tr class="ours-row"><td class="c-ours">Offset</td><td>\(b_k\)</td><td>no</td></tr>
+                        </tbody>
+                    </table>
+                    <ul class="checks">
+                        <li><strong>Exact.</strong> Offset plus input-dependent part is the update, at every input.</li>
+                        <li><strong>Best constant.</strong> \(b_k\) is the constant closest to \(\Delta W_k x\) in mean
+                            squared error over the calibration tokens.</li>
+                        <li><strong>No item information.</strong> The Offset model adds the same vectors to every
+                            prompt, so any difference between its answers on two items is computed by the base's own
+                            weights. Its gain cannot come from recognising a memorised test item.</li>
+                        <li><strong>Training-free.</strong> One pass over the calibration prompts, one evaluation pass
+                            per model.</li>
+                    </ul>
+                    <p class="aside">The two parts are counterfactuals, not addends: a transformer is not linear, so
+                        the offset gain asks <em>what a constant reaches</em> (sufficiency), the release gain minus the
+                        Remainder gain asks <em>what is lost without it</em> (necessity), and the <em>extra gain</em>,
+                        release minus offset, is what the constant cannot reach. (The paper's Offset uses two means, one at the
+                        answer position and one elsewhere; its Remainder subtracts one mean over all tokens.)</p>
+                </div>
+
+                <div class="widget" id="split-widget">
+                    <div class="widget-controls">
+                        <div class="seg" id="sw-base">
+                            <button class="seg-btn active" data-base="qwen4b">Qwen3.5-4B</button>
+                            <button class="seg-btn" data-base="qwen2b">Qwen3.5-2B</button>
+                            <button class="seg-btn" data-base="gemma">Gemma-4-E4B</button>
+                        </div>
+                    </div>
+                    <label class="select-row" for="sw-release">Split a release
+                        <select id="sw-release"></select>
+                    </label>
+                    <svg id="sw-svg" viewBox="0 0 420 236" role="img" aria-label="Gains of the Release, Remainder and Offset models of one release"></svg>
+                    <div class="readouts">
+                        <div><span class="ro-label">offset share</span><span class="ro-val" id="ro-share"></span></div>
+                        <div><span class="ro-label">kept without offset</span><span class="ro-val" id="ro-kept"></span></div>
+                        <div><span class="ro-label">extra gain</span><span class="ro-val" id="ro-extra"></span></div>
+                    </div>
+                    <p class="widget-note" id="sw-note"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== 3. RQ1 Plateau ===================== -->
+    <section class="section" id="plateau">
+        <div class="container">
+            <p class="eyebrow">RQ1 &middot; How much can a constant reach?</p>
+            <h2 class="section-title">A plateau: the offset alone gives about +5 to +11 points, whatever the release gains</h2>
+            <p class="lead">Each point is one release: its gain on the Decision Index (DI) average against the gain of
+                its <span class="c-ours">Offset</span> model. Releases that gain little are almost all offset. Above 8
+                points the offset gain stops following the release gain. Switch to the <span class="c-rem">Remainder</span>
+                to see the other side: without its offset, a release barely moves. Hover a point for its values.</p>
+
+            <div class="chart-card">
+                <div class="chart-controls">
+                    <div class="seg" id="pl-part">
+                        <button class="seg-btn active" data-part="off">Offset model</button>
+                        <button class="seg-btn" data-part="rem">Remainder model</button>
+                    </div>
+                    <div class="legend" id="pl-legend"></div>
+                </div>
+                <div class="chart-scroll"><svg id="pl-svg" viewBox="0 0 760 420" role="img" aria-label="Offset or Remainder gain against release gain, 31 releases"></svg></div>
+                <p class="chart-caption" id="pl-caption"></p>
+            </div>
+
+            <div class="callouts">
+                <div class="callout">
+                    <span class="callout-num">+4.5 to +10.7</span>
+                    <span class="callout-text">offset gain in 20 of the 22 releases that gain 8 to 25 points</span>
+                </div>
+                <div class="callout">
+                    <span class="callout-num">94%</span>
+                    <span class="callout-text">median share of its gain a release keeps <em>without</em> its offset:
+                        sufficient, not necessary</span>
+                </div>
+                <div class="callout">
+                    <span class="callout-num">80%</span>
+                    <span class="callout-text">of the items the Offset model fixes are also fixed by the Remainder
+                        (median): redundant routes</span>
+                </div>
+                <div class="callout">
+                    <span class="callout-num">28 / 31</span>
+                    <span class="callout-text">releases whose offset gain is significantly above zero</span>
+                </div>
+            </div>
+            <p class="fine">Four releases are <em>exceptions</em> (offset gain below half of min(release gain, 8)):
+                the two with the smallest weight changes of all, and the two with the largest dense updates, whose
+                offsets lose points and gain nothing significant at any scale. The rule is descriptive and was set
+                after seeing the data. On JevBench, the Offset model reaches a median 81% of the release gain.</p>
+        </div>
+    </section>
+
+    <!-- ===================== 4. RQ2 Shared ===================== -->
+    <section class="section section-tint" id="shared">
+        <div class="container">
+            <p class="eyebrow">RQ2 &middot; Do different groups share one offset?</p>
+            <h2 class="section-title">Yes: offsets are interchangeable, and their average works on an untouched base</h2>
+            <p class="lead">Offsets of releases on one base live in the same space, so they can be averaged and
+                swapped. The <strong>Shared Offset</strong> adds the average offset of several groups' releases to the
+                untouched base: no training, no weight changed. It is not a correction of the output: a bias fitted on
+                the label logits with gold labels, even per benchmark, falls far short.</p>
+
+            <div class="scatter-grid">
+                <div class="chart-card">
+                    <h3 class="chart-title">Constants added to the untouched base (DI gain, points)</h3>
+                    <svg id="sh-svg" viewBox="0 0 440 345" role="img" aria-label="Shared Offset against output-level baselines, per base"></svg>
+                    <p class="chart-caption">Bars: 95% paired bootstrap intervals. Gray dots: the base's releases.
+                        Prior and Bias act on the label logits; Bias-B is fitted separately for every benchmark.</p>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Exchange test: own offset vs. the others' average</h3>
+                    <svg id="ex-svg" viewBox="0 0 440 340" role="img" aria-label="Own offset against the average of the other releases' offsets, nine releases"></svg>
+                    <p class="chart-caption">Both on the untouched base. In all nine releases tested, the others'
+                        offset does at least as well as the release's own (&minus;0.8 to +5.5 points; no interval
+                        below zero).</p>
+                </div>
+            </div>
+
+            <div class="callouts three">
+                <div class="callout">
+                    <span class="callout-num">+8.8 to +10.5</span>
+                    <span class="callout-text">Shared Offset on the three bases, against at most +1.2 for a fitted
+                        label bias and 5.5 to 7.5 points above the per-benchmark bias</span>
+                </div>
+                <div class="callout">
+                    <span class="callout-num">64&ndash;85%</span>
+                    <span class="callout-text">of the noise ceiling: agreement of offset profiles across benchmarks,
+                        against 51&ndash;69% for whole releases and 23&ndash;30% for their extra gains</span>
+                </div>
+                <div class="callout">
+                    <span class="callout-num">0.65&ndash;0.78</span>
+                    <span class="callout-text">cosine between two releases' offset shifts at the middle layer,
+                        against 0.46&ndash;0.54 for their extra shifts</span>
+                </div>
+            </div>
+            <p class="fine">Averaging is not what produces the gain: the offsets of H2O-Lightning-4B and rycerzes-4B
+                alone give +8.9 and +10.3 points. Profile agreement is measured on disjoint halves of each benchmark's
+                items, against the reliability of one profile, because two profiles measured against the same base
+                run share its sampling error.</p>
+        </div>
+    </section>
+
+    <!-- ===================== 5. RQ3 Origin ===================== -->
+    <section class="section" id="origin">
+        <div class="container">
+            <p class="eyebrow">RQ3 &middot; Where does the offset come from?</p>
+            <h2 class="section-title">From decision tuning, and label-only tuning reaches the plateau and little more</h2>
+
+            <div class="scatter-grid">
+                <div class="chart-card">
+                    <h3 class="chart-title">Offset gains: releases vs. non-decision fine-tunes</h3>
+                    <svg id="or-svg" viewBox="0 0 440 288" role="img" aria-label="Offset gains of releases and of non-decision fine-tunes, per base"></svg>
+                    <p class="chart-caption">Twelve popular fine-tunes of the same bases built for other purposes
+                        (code, reasoning distillation, refusal removal, medical, a language, a general assistant). Their
+                        offsets gain &minus;2.4 to +2.0 points; 27 releases are above the best of them.</p>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Our label-only LoRA adapters (Qwen3.5-4B, full item set)</h3>
+                    <svg id="ad-svg" viewBox="0 0 440 320" role="img" aria-label="Gains of our adapters and of their offsets"></svg>
+                    <p class="chart-caption">Rank-64 adapters trained on the gold label only, each variant changing one
+                        thing in the data. Four times the data, 3 to 48 times the tasks, benchmark exposure and
+                        distilled answers move the gain by at most 1.5 points.</p>
+                </div>
+            </div>
+            <p class="fine">Five recipes, one seed each, on one base: they show that scale, variety, exposure and
+                distillation of labels do not leave the plateau, not that no label-only recipe can. On three bases,
+                a rank-1 adapter is within 1.6 points of rank 64 on held-out benchmarks, and training one bias vector
+                per matrix reaches 63&ndash;81% of the rank-1 adapter's held-out gain.</p>
+        </div>
+    </section>
+
+    <!-- ===================== 6. RQ4 Beyond ===================== -->
+    <section class="section section-tint" id="beyond">
+        <div class="container">
+            <p class="eyebrow">RQ4 &middot; What do the strongest releases add?</p>
+            <h2 class="section-title">An input-dependent part, different in every release</h2>
+            <p class="lead">The 27 regular releases, ordered by release gain: the part their
+                <span class="c-ours">offset</span> reaches, and the <strong>extra gain</strong> beyond it. The extra
+                gain is a lower bound on what needs the prompt. It is reliable within a release but not shared across
+                releases, and training on the strongest release's answer distributions does not pass it on.</p>
+            <div class="chart-card">
+                <div class="chart-scroll"><svg id="be-svg" viewBox="0 0 760 300" role="img" aria-label="Offset gain and extra gain of 27 regular releases"></svg></div>
+                <p class="chart-caption">The six regular releases with the largest gains have an extra gain of +11.6
+                    to +16.1 points. Merging releases does not add their gains either (paper, appendix).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== 7. Use it ===================== -->
+    <section class="section" id="use">
+        <div class="container">
+            <p class="eyebrow">Use it</p>
+            <h2 class="section-title">Report a new release against the Shared Offset, not only the base</h2>
+            <div class="fix-grid">
+                <div class="fix-text">
+                    <p>For a new release on an audited base, add the Shared Offset to the untouched base (no weight
+                        changes, one evaluation pass) and report the release's gain over it next to its gain over the
+                        base. On a new base, the offset of a single existing release already gives most of the
+                        reference (+8.9 and +10.3, against +10.5 from eight).</p>
+                    <div class="recommend">
+                        <strong>Recommendation.</strong> A decision release, or a label-only tuning recipe, that does
+                        not clear the Shared Offset has shown nothing that a constant cannot do. The gain over the base
+                        mostly does not separate one release from another; the extra gain does.
+                    </div>
+                    <p class="aside">The sketch uses one mean input per matrix. The paper's Offset uses two, one at the
+                        answer position and one elsewhere; a single mean is up to 4.2 points weaker (median 1.5), and no
+                        conclusion changes.</p>
+                </div>
+                <div class="code-card">
+                    <div class="code-head">
+                        <span>Minimal sketch &middot; PyTorch + transformers</span>
+                        <button class="code-copy" data-target="code-snippet">Copy</button>
+                    </div>
+<pre id="code-snippet"><code><span class="kw">import</span> torch
+
+<span class="kw">@torch.no_grad</span>()
+<span class="kw">def</span> <span class="fn">offsets</span>(base, release, calib):
+    <span class="cm"># b_k = dW_k @ mean input of matrix k, for every</span>
+    <span class="cm"># matrix the release changed (release active)</span>
+    W0 = {n: m.weight <span class="kw">for</span> n, m <span class="kw">in</span> base.named_modules()
+          <span class="kw">if</span> isinstance(m, torch.nn.Linear)}
+    mods = dict(release.named_modules())
+    changed = [n <span class="kw">for</span> n <span class="kw">in</span> W0
+               <span class="kw">if not</span> torch.equal(mods[n].weight, W0[n])]
+    s, c = {}, {}
+    <span class="kw">def</span> <span class="fn">hook</span>(n):
+        <span class="kw">def</span> <span class="fn">f</span>(mod, inp, out):
+            x = inp[<span class="nu">0</span>].flatten(<span class="nu">0</span>, -<span class="nu">2</span>).float()
+            s[n] = s.get(n, <span class="nu">0</span>) + x.sum(<span class="nu">0</span>)
+            c[n] = c.get(n, <span class="nu">0</span>) + x.shape[<span class="nu">0</span>]
+        <span class="kw">return</span> f
+    hs = [mods[n].register_forward_hook(hook(n))
+          <span class="kw">for</span> n <span class="kw">in</span> changed]
+    <span class="kw">for</span> ids <span class="kw">in</span> calib:  <span class="cm"># training prompts, one at a time</span>
+        release(ids)
+    <span class="kw">for</span> h <span class="kw">in</span> hs:
+        h.remove()
+    <span class="kw">return</span> {n: (mods[n].weight.float() - W0[n].float())
+               @ (s[n] / c[n]) <span class="kw">for</span> n <span class="kw">in</span> changed}
+
+<span class="kw">def</span> <span class="fn">add_offset</span>(base, b):
+    <span class="cm"># the same vector for every prompt: W_k x + b_k</span>
+    mods = dict(base.named_modules())
+    <span class="kw">return</span> [mods[n].register_forward_hook(
+                <span class="kw">lambda</span> m, i, o, v=v: o + v.to(o.dtype))
+            <span class="kw">for</span> n, v <span class="kw">in</span> b.items()]
+
+<span class="cm"># Shared Offset: average b over several releases of</span>
+<span class="cm"># one base (an unchanged matrix counts as 0), then</span>
+<span class="cm"># add_offset(base, b_avg) on the untouched base.</span></code></pre>
+                    <p class="code-foot">The full pipeline (two-mean offsets, LoRA and dense releases, the label readout,
+                        bootstrap intervals, every table and figure) is in the
+                        <a href="https://github.com/knoveleng/one-offset" target="_blank">repository</a>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== 8. Limits & impact ===================== -->
+    <section class="section section-tint" id="limits">
+        <div class="container">
+            <div class="two-col">
+                <div>
+                    <p class="eyebrow">Scope</p>
+                    <h2 class="section-title left">What the audit does not show</h2>
+                    <ul class="plain">
+                        <li><strong>Exchange on the base only.</strong> Offsets were exchanged on the untouched base,
+                            for nine releases; we did not place another group's offset inside a release (its Remainder
+                            plus the others' offset).</li>
+                        <li><strong>Constant controls are real fine-tunes.</strong> Against &ldquo;any constant
+                            helps&rdquo; we use twelve non-decision fine-tunes and output-level corrections, not random
+                            constants of matched norm.</li>
+                        <li><strong>One prompt.</strong> Every model is read through one prompt and its label logits;
+                            four releases fall below their base under it and are excluded.</li>
+                        <li><strong>Groups are not provably separate.</strong> Eleven model cards give no training
+                            information, so the shared offset may partly reflect shared public data and task format;
+                            our own adapters, trained on public data only, reach it too.</li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="eyebrow">Impact</p>
+                    <h2 class="section-title left">Why publish this</h2>
+                    <p class="body">This work audits released models; it trains no new release. The Offset Split lets
+                        anyone with a base and a release's weights check how much of a claimed gain survives without
+                        reading the prompt, and the Shared Offset gives a training-free reference point for new
+                        releases, which can discourage inflated claims and wasted fine-tuning compute. The same tool can
+                        extract and transplant the constant part of any fine-tune; the effect we find is bounded (at
+                        most about 11 points on the DI average) and gives no new capability.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== Gallery ===================== -->
+    <section class="section" id="figures">
+        <div class="container">
+            <details class="gallery">
+                <summary>Figures from the paper</summary>
+                <div class="gallery-grid">
+                    <figure class="wide"><img src="assets/fig_schematic.svg" alt="Method schematic" loading="lazy"><figcaption>The Offset Split and the Shared Offset.</figcaption></figure>
+                    <figure><img src="assets/fig_teaser.svg" alt="Teaser" loading="lazy"><figcaption>The offset gain plateaus; the Shared Offset against a fitted label bias.</figcaption></figure>
+                    <figure><img src="assets/fig_rq1.svg" alt="RQ1" loading="lazy"><figcaption>The offset is sufficient for part of the gain; the release does not need it.</figcaption></figure>
+                    <figure class="wide"><img src="assets/fig_rq2.svg" alt="RQ2" loading="lazy"><figcaption>Offsets of different releases are one object; what releases reach beyond them is not.</figcaption></figure>
+                    <figure><img src="assets/fig_rq3.svg" alt="RQ3" loading="lazy"><figcaption>The offset comes from decision tuning.</figcaption></figure>
+                    <figure><img src="assets/fig_rq4.svg" alt="RQ4" loading="lazy"><figcaption>The extra gain separates releases; distillation does not pass it on.</figcaption></figure>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <!-- ===================== Citation ===================== -->
+    <section class="section section-tint" id="citation">
+        <div class="container">
+            <h2 class="section-title">Citation</h2>
+            <div class="bibtex">
+                <button class="code-copy" data-target="bibtex-code">Copy</button>
+<!-- add eprint = {XXXX.XXXXX}, archivePrefix = {arXiv}, primaryClass = {cs.CL} and the arXiv url once the paper is online -->
+<pre id="bibtex-code">@misc{dang2026oneoffset,
+  title  = {One Offset, Many Models: A Weight-Space Audit of Decision Models},
+  author = {Quy-Anh Dang and Chris Ngo},
+  year   = {2026},
+  url    = {https://knoveleng.github.io/one-offset/},
+}</pre>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="https://github.com/knoveleng/one-offset" target="_blank">GitHub</a>
+            <a href="#" class="arxiv-link" target="_blank">Paper</a>
+            <a href="mailto:quyanh.dang@knoveleng.com">Contact</a>
+        </div>
+        <p>&copy; 2026 Knovel Engineering Lab</p>
+    </footer>
+
+    <div class="tooltip" id="tooltip"></div>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

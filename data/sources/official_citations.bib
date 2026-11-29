@@ -1,0 +1,505 @@
+% Official citations (technical reports, published venue versions, official team posts), checked by hand on
+% 2026-11-25 against arXiv, ACL Anthology, NeurIPS/PMLR proceedings, OpenReview, Crossref and the model cards.
+% Each entry names what it is cited for: `% repo: <org/name>` (one line per model repository) or `% dataset: <name>`
+% (data/sources/benchmark_papers.json). scripts/paper/make_cards.py copies the entries into paper/generated.bib; a
+% repository not listed here gets a Hugging Face repository entry (no paper or report of its own was found).
+
+% ---- base and organisation models
+
+% source: model card Citation section, https://huggingface.co/Qwen/Qwen3.5-4B and Qwen3.5-2B ; no Qwen3.5 technical report on arXiv (2026-11-25)
+% repo: Qwen/Qwen3.5-4B
+% repo: Qwen/Qwen3.5-2B
+@misc{qwen2026qwen35,
+  title        = {{Qwen3.5}: Towards Native Multimodal Agents},
+  author       = {{Qwen Team}},
+  year         = {2026},
+  month        = feb,
+  howpublished = {\url{https://qwen.ai/blog?id=qwen3.5}}
+}
+
+% source: model card Citation section, https://huggingface.co/LiquidAI/LFM3-VL-2B ; no LFM3 paper on arXiv (2026-11-25)
+% repo: LiquidAI/LFM3-VL-2B
+@misc{liquidai2026lfm3,
+  title        = {Introducing {LFM3}: Every Modality for Specialized Intelligence},
+  author       = {{Liquid AI}},
+  year         = {2026},
+  howpublished = {Liquid AI Blog, \url{https://www.liquid.ai/blog/lfm3}}
+}
+
+% source: https://huggingface.co/google/gemma-4-E4B-it (Citation section) ; https://arxiv.org/abs/2607.02770 (arXiv API: "Gemma 4 Technical Report", 323 authors, first listed "Gemma Team")
+% repo: google/gemma-4-E4B-it
+@article{gemma2026gemma4,
+  title   = {Gemma 4 Technical Report},
+  author  = {{Gemma Team}},
+  journal = {arXiv preprint arXiv:2607.02770},
+  year    = {2026}
+}
+
+% source: https://huggingface.co/blog/nvidia/nemotron-3-nano-4b (says the 4B was derived with Nemotron Elastic; "More details can be found in the Nemotron Elastic paper") ; https://arxiv.org/abs/2511.16664 (arXiv API) ; model card References list it
+% NOTE: no paper dedicated to the 4B exists; this is NVIDIA's own paper on the method used to build it (see report).
+% repo: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
+@article{taghibakhshi2025elastic,
+  title   = {Nemotron Elastic: Towards Efficient Many-in-One Reasoning {LLMs}},
+  author  = {Taghibakhshi, Ali and Sreenivas, Sharath Turuvekere and Muralidharan, Saurav and Cai, Ruisi and Chochowski, Marcin and Mahabaleshwarkar, Ameya Sunil and Suhara, Yoshi and Olabiyi, Oluwatobi and Korzekwa, Daniel and Patwary, Mostofa and Shoeybi, Mohammad and Kautz, Jan and Catanzaro, Bryan and Aithal, Ashwath and Tajbakhsh, Nima and Molchanov, Pavlo},
+  journal = {arXiv preprint arXiv:2511.16664},
+  year    = {2025}
+}
+
+% source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 (Reference(s): technical report) ; https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-Technical-Report.pdf (PDF read: dated 2026-10-23, author "NVIDIA"; not on arXiv)
+% repo: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16
+@techreport{nvidia2026bolt,
+  title       = {Nemotron 3.5 {Bolt} {E4B} {4GB}: An Open and Efficient Small Language Model for Fast Conversational Agents},
+  author      = {{NVIDIA}},
+  institution = {NVIDIA},
+  type        = {Technical Report},
+  year        = {2026},
+  month       = oct,
+  url         = {https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-Technical-Report.pdf}
+}
+
+% source: https://huggingface.co/internlm/Intern-Decision-4B (Citation section) ; https://arxiv.org/abs/2610.22131 (arXiv API, 10 authors match)
+% repo: internlm/Intern-Decision-4B
+@article{zhu2026interndecision,
+  title   = {Intern-Decision: Efficient Multimodal Decision Making with Autoregressive Masked Language Modeling},
+  author  = {Zhu, Tong and Xu, Zhe and He, Zefeng and Chai, Yunkai and Hu, Xuyang and Zheng, Dehong and Luo, Yun and Li, Yafu and Zhang, Qi and Cheng, Yu},
+  journal = {arXiv preprint arXiv:2610.22131},
+  year    = {2026}
+}
+
+% source: https://huggingface.co/tencent/ContextPilot-E4B (Citation section) ; https://arxiv.org/abs/2608.28476 (arXiv API; comment: "accepted to EMNLP 2026 (Main Track)")
+% repo: tencent/ContextPilot-E4B
+@inproceedings{pan2026contextpilot,
+  title     = {{ContextPilot}: Teaching Agents for Proactive Context Management via Fine-grained {RL}},
+  author    = {Pan, Zhuoshi and Pei, Qizhi and Lu, Junru and Lin, Honglin and Zhao, H. Vicky and Yin, Di and Sun, Xing},
+  booktitle = {Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing},
+  year      = {2026},
+  address   = {Budapest, Hungary},
+  publisher = {Association for Computational Linguistics}
+}
+
+% ---- community releases
+
+% source: https://arxiv.org/abs/2610.17309
+% repo: startlux-models/StartLux-Decision-v1.1-4B-Instant
+% repo: startlux-models/StartLux-Decision-v1.1-4B-AutoThink
+% repo: startlux-models/StartLux-Decision-v1.1-2B-Instant
+@article{zhuang2026startlux,
+  title         = {{StartLux-Decision}: {AutoThink} Decision Models with Reinforcement Learning for Calibrated Deliberative Decisions},
+  author        = {Zhuang, Xialie and Su, Zunhai and Pan, Jia and Wong, Ngai and Chen, Guanhua and Kuo, Chuan-Wei},
+  journal       = {arXiv preprint arXiv:2610.17309},
+  year          = {2026}
+}
+
+% ---- benchmark papers
+
+% source: https://aclanthology.org/2020.acl-main.441.bib
+% dataset: anli
+@inproceedings{nie2020anli,
+  title = {{Adversarial NLI: A New Benchmark for Natural Language Understanding}},
+  author = {Yixin Nie and Adina Williams and Emily Dinan and Mohit Bansal and Jason Weston and Douwe Kiela},
+  booktitle = {Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics},
+  pages = {4885--4901},
+  year = {2020},
+  address = {Online},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2020.acl-main.441/},
+  doi = {10.18653/v1/2020.acl-main.441}
+}
+
+% source: https://export.arxiv.org/api/query?id_list=1803.05457 (no journal_ref; Semantic Scholar/dblp list only CoRR abs/1803.05457)
+% dataset: arc
+@article{clark2018arc,
+  title = {{Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge}},
+  author = {Peter Clark and Isaac Cowhey and Oren Etzioni and Tushar Khot and Ashish Sabharwal and Carissa Schoenick and Oyvind Tafjord},
+  journal = {arXiv preprint arXiv:1803.05457},
+  year = {2018}
+}
+
+% source: https://aclanthology.org/2020.nlp4convai-1.5/
+% dataset: banking77
+@inproceedings{casanueva2020banking77,
+  title = {{Efficient Intent Detection with Dual Sentence Encoders}},
+  author = {Iñigo Casanueva and Tadas Temčinas and Daniela Gerz and Matthew Henderson and Ivan Vulić},
+  booktitle = {Proceedings of the 2nd Workshop on Natural Language Processing for Conversational AI},
+  pages = {38--45},
+  year = {2020},
+  address = {Online},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2020.nlp4convai-1.5/},
+  doi = {10.18653/v1/2020.nlp4convai-1.5}
+}
+
+% source: https://aclanthology.org/2023.findings-acl.824/
+% dataset: bbh
+@inproceedings{suzgun2023bbh,
+  title = {{Challenging BIG-Bench Tasks and Whether Chain-of-Thought Can Solve Them}},
+  author = {Mirac Suzgun and Nathan Scales and Nathanael Schärli and Sebastian Gehrmann and Yi Tay and Hyung Won Chung and Aakanksha Chowdhery and Quoc Le and Ed Chi and Denny Zhou and Jason Wei},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2023},
+  pages = {13003--13051},
+  year = {2023},
+  address = {Toronto, Canada},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2023.findings-acl.824/},
+  doi = {10.18653/v1/2023.findings-acl.824}
+}
+
+% source: https://openreview.net/forum?id=ykuc5q381b (venue: ICLR 2025 Spotlight)
+% dataset: bright
+@inproceedings{su2025bright,
+  title = {{BRIGHT: A Realistic and Challenging Benchmark for Reasoning-Intensive Retrieval}},
+  author = {Hongjin Su and Howard Yen and Mengzhou Xia and Weijia Shi and Niklas Muennighoff and Han-yu Wang and Haisu Liu and Quan Shi and Zachary S. Siegel and Michael Tang and Ruoxi Sun and Jinsung Yoon and Sercan {\"O}. Arik and Danqi Chen and Tao Yu},
+  booktitle = {The Thirteenth International Conference on Learning Representations (ICLR)},
+  year = {2025},
+  url = {https://openreview.net/forum?id=ykuc5q381b}
+}
+
+% source: https://papers.nips.cc/paper_files/paper/2024/hash/78f0db30c39c850de728c769f42fc903-Abstract-Conference.html
+% dataset: chessbench
+@inproceedings{ruoss2024chessbench,
+  title = {{Amortized Planning with Large-Scale Transformers: A Case Study on Chess}},
+  author = {Anian Ruoss and Grégoire Delétang and Sourabh Medapati and Jordi Grau-Moya and Li K. Wenliang and Elliot Catt and John Reid and Cannada A. Lewis and Joel Veness and Tim Genewein},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume = {37},
+  pages = {65765--65790},
+  year = {2024},
+  doi = {10.52202/079017-2102}
+}
+
+% source: https://papers.nips.cc/paper_files/paper/2023/hash/631bb9434d718ea309af82566347d607-Abstract-Conference.html
+% dataset: cladder
+@inproceedings{jin2023cladder,
+  title = {{CLadder: Assessing Causal Reasoning in Language Models}},
+  author = {Zhijing Jin and Yuen Chen and Felix Leeb and Luigi Gresele and Ojasv Kamal and Zhiheng Lyu and Kevin Blin and Fernando Gonzalez Adauto and Max Kleiman-Weiner and Mrinmaya Sachan and Bernhard Schölkopf},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume = {36},
+  pages = {31038--31065},
+  year = {2023},
+  doi = {10.52202/075280-1353}
+}
+
+% source: https://aclanthology.org/D19-1131/
+% dataset: clinc
+@inproceedings{larson2019clinc,
+  title = {{An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction}},
+  author = {Stefan Larson and Anish Mahendran and Joseph J. Peper and Christopher Clarke and Andrew Lee and Parker Hill and Jonathan K. Kummerfeld and Kevin Leach and Michael A. Laurenzano and Lingjia Tang and Jason Mars},
+  booktitle = {Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)},
+  pages = {1311--1316},
+  year = {2019},
+  address = {Hong Kong, China},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/D19-1131/},
+  doi = {10.18653/v1/D19-1131}
+}
+
+% source: https://aclanthology.org/2021.findings-emnlp.164/
+% dataset: contractnli
+@inproceedings{koreeda2021contractnli,
+  title = {{ContractNLI: A Dataset for Document-level Natural Language Inference for Contracts}},
+  author = {Yuta Koreeda and Christopher Manning},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2021},
+  pages = {1907--1919},
+  year = {2021},
+  address = {Punta Cana, Dominican Republic},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2021.findings-emnlp.164/},
+  doi = {10.18653/v1/2021.findings-emnlp.164}
+}
+
+% source: https://proceedings.mlr.press/v235/gu24c.html
+% dataset: cruxeval
+@inproceedings{gu2024cruxeval,
+  title = {{CRUXEval: A Benchmark for Code Reasoning, Understanding and Execution}},
+  author = {Alex Gu and Baptiste Roziere and Hugh James Leather and Armando Solar-Lezama and Gabriel Synnaeve and Sida Wang},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning},
+  series = {Proceedings of Machine Learning Research},
+  volume = {235},
+  pages = {16568--16621},
+  year = {2024},
+  publisher = {PMLR},
+  url = {https://proceedings.mlr.press/v235/gu24c.html}
+}
+
+% source: https://export.arxiv.org/api/query?id_list=2206.06588 (no journal_ref; Semantic Scholar/dblp list only CoRR abs/2206.06588; dataset released for KDD Cup 2022, no proceedings paper found)
+% dataset: esci
+@article{reddy2022esci,
+  title = {{Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search}},
+  author = {Chandan K. Reddy and Lluís Màrquez and Fran Valero and Nikhil Rao and Hugo Zaragoza and Sambaran Bandyopadhyay and Arnab Biswas and Anlu Xing and Karthik Subbian},
+  journal = {arXiv preprint arXiv:2206.06588},
+  year = {2022}
+}
+
+% source: https://aclanthology.org/2023.emnlp-main.956/
+% dataset: finentity
+@inproceedings{tang2023finentity,
+  title = {{FinEntity: Entity-level Sentiment Classification for Financial Texts}},
+  author = {Yixuan Tang and Yi Yang and Allen Huang and Andy Tam and Justin Tang},
+  booktitle = {Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing},
+  pages = {15465--15471},
+  year = {2023},
+  address = {Singapore},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2023.emnlp-main.956/},
+  doi = {10.18653/v1/2023.emnlp-main.956}
+}
+
+% source: https://openreview.net/forum?id=Ti67584b98 (venueid: colmweb.org/COLM/2024/Conference)
+% dataset: gpqa
+@inproceedings{rein2024gpqa,
+  title = {{GPQA: A Graduate-Level Google-Proof Q\&A Benchmark}},
+  author = {David Rein and Betty Li Hou and Asa Cooper Stickland and Jackson Petty and Richard Yuanzhe Pang and Julien Dirani and Julian Michael and Samuel R. Bowman},
+  booktitle = {First Conference on Language Modeling (COLM)},
+  year = {2024},
+  url = {https://openreview.net/forum?id=Ti67584b98}
+}
+
+% source: https://export.arxiv.org/api/query?id_list=2110.14168 (no journal_ref; Semantic Scholar/dblp list only CoRR abs/2110.14168)
+% dataset: gsm8k
+@article{cobbe2021gsm8k,
+  title = {{Training Verifiers to Solve Math Word Problems}},
+  author = {Karl Cobbe and Vineet Kosaraju and Mohammad Bavarian and Mark Chen and Heewoo Jun and Lukasz Kaiser and Matthias Plappert and Jerry Tworek and Jacob Hilton and Reiichiro Nakano and Christopher Hesse and John Schulman},
+  journal = {arXiv preprint arXiv:2110.14168},
+  year = {2021}
+}
+
+% source: https://aclanthology.org/P19-1472/
+% dataset: hellaswag
+@inproceedings{zellers2019hellaswag,
+  title = {{HellaSwag: Can a Machine Really Finish Your Sentence?}},
+  author = {Rowan Zellers and Ari Holtzman and Yonatan Bisk and Ali Farhadi and Yejin Choi},
+  booktitle = {Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics},
+  pages = {4791--4800},
+  year = {2019},
+  address = {Florence, Italy},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/P19-1472/},
+  doi = {10.18653/v1/P19-1472}
+}
+
+% source: https://doi.org/10.1038/s41586-025-09962-4 (Crossref metadata; Nature 649(8099):1139--1146, published 28 Jan 2026; this is the published version of arXiv:2501.14249 "Humanity's Last Exam")
+% dataset: hle
+@article{cais2026hle,
+  title = {{A benchmark of expert-level academic questions to assess AI capabilities}},
+  author = {{Center for AI Safety} and {Scale AI} and {HLE Contributors Consortium}},
+  journal = {Nature},
+  volume = {649},
+  number = {8099},
+  pages = {1139--1146},
+  year = {2026},
+  publisher = {Springer Science and Business Media LLC},
+  doi = {10.1038/s41586-025-09962-4}
+}
+
+% source: https://aclanthology.org/2020.findings-emnlp.309/
+% dataset: hover
+@inproceedings{jiang2020hover,
+  title = {{HoVer: A Dataset for Many-Hop Fact Extraction And Claim Verification}},
+  author = {Yichen Jiang and Shikha Bordia and Zheng Zhong and Charles Dognin and Maneesh Singh and Mohit Bansal},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2020},
+  pages = {3441--3460},
+  year = {2020},
+  address = {Online},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2020.findings-emnlp.309/},
+  doi = {10.18653/v1/2020.findings-emnlp.309}
+}
+
+% source: https://aclanthology.org/N19-1012/
+% dataset: humicroedit
+@inproceedings{hossain2019humicroedit,
+  title = {{``President Vows to Cut $<$Taxes$>$ Hair'': Dataset and Analysis of Creative Text Editing for Humorous Headlines}},
+  author = {Nabil Hossain and John Krumm and Michael Gamon},
+  booktitle = {Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)},
+  pages = {133--142},
+  year = {2019},
+  address = {Minneapolis, Minnesota},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/N19-1012/},
+  doi = {10.18653/v1/N19-1012}
+}
+
+% source: https://iclr.cc/virtual/2021/poster/2962 (OpenReview forum d7KBjmI3GmQ)
+% dataset: mmlu
+@inproceedings{hendrycks2021mmlu,
+  title = {{Measuring Massive Multitask Language Understanding}},
+  author = {Dan Hendrycks and Collin Burns and Steven Basart and Andy Zou and Mantas Mazeika and Dawn Song and Jacob Steinhardt},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2021},
+  url = {https://openreview.net/forum?id=d7KBjmI3GmQ}
+}
+
+% source: https://papers.nips.cc/paper_files/paper/2024/hash/ad236edc564f3e3156e1b2feafb99a24-Abstract-Datasets_and_Benchmarks_Track.html
+% dataset: mmlupro
+@inproceedings{wang2024mmlupro,
+  title = {{MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark}},
+  author = {Yubo Wang and Xueguang Ma and Ge Zhang and Yuansheng Ni and Abhranil Chandra and Shiguang Guo and Weiming Ren and Aaran Arulraj and Xuan He and Ziyan Jiang and Tianle Li and Max Ku and Kai Wang and Alex Zhuang and Rongqi Fan and Xiang Yue and Wenhu Chen},
+  booktitle = {Advances in Neural Information Processing Systems (Datasets and Benchmarks Track)},
+  volume = {37},
+  pages = {95266--95290},
+  year = {2024},
+  doi = {10.52202/079017-3018}
+}
+
+% source: https://openreview.net/forum?id=jenyYQzue1 (venue: ICLR 2024 spotlight)
+% dataset: musr
+@inproceedings{sprague2024musr,
+  title = {{MuSR: Testing the Limits of Chain-of-thought with Multistep Soft Reasoning}},
+  author = {Zayne Sprague and Xi Ye and Kaj Bostrom and Swarat Chaudhuri and Greg Durrett},
+  booktitle = {The Twelfth International Conference on Learning Representations (ICLR)},
+  year = {2024},
+  url = {https://openreview.net/forum?id=jenyYQzue1}
+}
+
+% source: https://aclanthology.org/2023.acl-long.41/
+% dataset: newyorker
+@inproceedings{hessel2023newyorker,
+  title = {{Do Androids Laugh at Electric Sheep? Humor ``Understanding'' Benchmarks from The New Yorker Caption Contest}},
+  author = {Jack Hessel and Ana Marasović and Jena D. Hwang and Lillian Lee and Jeff Da and Rowan Zellers and Robert Mankoff and Yejin Choi},
+  booktitle = {Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages = {688--714},
+  year = {2023},
+  address = {Toronto, Canada},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2023.acl-long.41/},
+  doi = {10.18653/v1/2023.acl-long.41}
+}
+
+% source: https://aclanthology.org/2023.emnlp-main.1041/
+% dataset: nli4ct
+@inproceedings{jullien2023nli4ct,
+  title = {{NLI4CT: Multi-Evidence Natural Language Inference for Clinical Trial Reports}},
+  author = {Maël Jullien and Marco Valentino and Hannah Frost and Paul O'Regan and Dónal Landers and André Freitas},
+  booktitle = {Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing},
+  pages = {16745--16764},
+  year = {2023},
+  address = {Singapore},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2023.emnlp-main.1041/},
+  doi = {10.18653/v1/2023.emnlp-main.1041}
+}
+
+% source: https://zenodo.org/records/4245366 (official ISMIR 2020 record; also https://program.ismir2020.net/poster_1-04.html)
+% dataset: pop909
+@inproceedings{wang2020pop909,
+  title = {{POP909: A Pop-song Dataset for Music Arrangement Generation}},
+  author = {Ziyu Wang and Ke Chen and Junyan Jiang and Yiyi Zhang and Maoran Xu and Shuqi Dai and Gus Xia},
+  booktitle = {Proceedings of the 21st International Society for Music Information Retrieval Conference (ISMIR)},
+  year = {2020},
+  address = {Montreal, Canada},
+  doi = {10.5281/zenodo.4245366}
+}
+
+% source: https://aclanthology.org/2024.acl-long.585/
+% dataset: ragtruth
+@inproceedings{niu2024ragtruth,
+  title = {{RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models}},
+  author = {Cheng Niu and Yuanhao Wu and Juno Zhu and Siliang Xu and KaShun Shum and Randy Zhong and Juntong Song and Tong Zhang},
+  booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages = {10862--10878},
+  year = {2024},
+  address = {Bangkok, Thailand},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2024.acl-long.585/},
+  doi = {10.18653/v1/2024.acl-long.585}
+}
+
+% source: https://export.arxiv.org/api/query?id_list=2403.12031 (no journal_ref; only venue is a non-archival ICML 2024 workshop poster, https://openreview.net/forum?id=IVXmV8Uxwh)
+% dataset: routerbench
+@article{hu2024routerbench,
+  title = {{RouterBench: A Benchmark for Multi-LLM Routing System}},
+  author = {Qitian Jason Hu and Jacob Bieker and Xiuyu Li and Nan Jiang and Benjamin Keigwin and Gaurav Ranganath and Kurt Keutzer and Shriyash Kaustubh Upadhyay},
+  journal = {arXiv preprint arXiv:2403.12031},
+  year = {2024}
+}
+
+% source: https://doi.org/10.1145/3770855.3817472 (Crossref metadata, ACM KDD 2026)
+% dataset: sata
+@inproceedings{xu2026sata,
+  title = {{SATA-Bench: Select All That Apply Benchmark for Multiple Choice Questions}},
+  author = {Weijie Xu and Shixian Cui and Xi Fang and Chi Xue and Stephanie Eckman and Chandan K. Reddy},
+  booktitle = {Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2},
+  pages = {10104--10113},
+  year = {2026},
+  publisher = {ACM},
+  doi = {10.1145/3770855.3817472}
+}
+
+% source: https://doi.org/10.1609/aaai.v34i05.6394 (https://ojs.aaai.org/index.php/AAAI/article/view/6394)
+% dataset: sgd
+@article{rastogi2020sgd,
+  title = {{Towards Scalable Multi-Domain Conversational Agents: The Schema-Guided Dialogue Dataset}},
+  author = {Abhinav Rastogi and Xiaoxue Zang and Srinivas Sunkara and Raghav Gupta and Pranav Khaitan},
+  journal = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume = {34},
+  number = {05},
+  pages = {8689--8696},
+  year = {2020},
+  doi = {10.1609/aaai.v34i05.6394}
+}
+
+% source: https://doi.org/10.1609/aaai.v36i10.21341 (https://ojs.aaai.org/index.php/AAAI/article/view/21341)
+% dataset: sgdx
+@article{lee2022sgdx,
+  title = {{SGD-X: A Benchmark for Robust Generalization in Schema-Guided Dialogue Systems}},
+  author = {Harrison Lee and Raghav Gupta and Abhinav Rastogi and Yuan Cao and Bin Zhang and Yonghui Wu},
+  journal = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume = {36},
+  number = {10},
+  pages = {10938--10946},
+  year = {2022},
+  doi = {10.1609/aaai.v36i10.21341}
+}
+
+% source: https://aclanthology.org/2025.findings-acl.1258/
+% dataset: toolret
+@inproceedings{shi2025toolret,
+  title = {{Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Language Models}},
+  author = {Zhengliang Shi and Yuhan Wang and Lingyong Yan and Pengjie Ren and Shuaiqiang Wang and Dawei Yin and Zhaochun Ren},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2025},
+  pages = {24497--24524},
+  year = {2025},
+  address = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2025.findings-acl.1258/},
+  doi = {10.18653/v1/2025.findings-acl.1258}
+}
+
+% source: https://aclanthology.org/2020.emnlp-main.717/
+% dataset: vast
+@inproceedings{allaway2020vast,
+  title = {{Zero-Shot Stance Detection: A Dataset and Model using Generalized Topic Representations}},
+  author = {Emily Allaway and Kathleen McKeown},
+  booktitle = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages = {8913--8931},
+  year = {2020},
+  address = {Online},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2020.emnlp-main.717/},
+  doi = {10.18653/v1/2020.emnlp-main.717}
+}
+
+% source: https://aclanthology.org/2025.naacl-long.174/
+% dataset: when2call
+@inproceedings{ross2025when2call,
+  title = {{When2Call: When (not) to Call Tools}},
+  author = {Hayley Ross and Ameya Sunil Mahabaleshwarkar and Yoshi Suhara},
+  booktitle = {Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)},
+  pages = {3391--3409},
+  year = {2025},
+  address = {Albuquerque, New Mexico},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2025.naacl-long.174/},
+  doi = {10.18653/v1/2025.naacl-long.174}
+}
+
+% source: https://doi.org/10.1609/aaai.v34i05.6399 (https://ojs.aaai.org/index.php/AAAI/article/view/6399)
+% dataset: winogrande
+@article{sakaguchi2020winogrande,
+  title = {{WinoGrande: An Adversarial Winograd Schema Challenge at Scale}},
+  author = {Keisuke Sakaguchi and Ronan Le Bras and Chandra Bhagavatula and Yejin Choi},
+  journal = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume = {34},
+  number = {05},
+  pages = {8732--8740},
+  year = {2020},
+  doi = {10.1609/aaai.v34i05.6399}
+}

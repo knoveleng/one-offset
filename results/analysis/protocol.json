@@ -1,0 +1,1621 @@
+{
+ "meta": {
+  "analysis": "protocol",
+  "command": "python -m pipeline.analysis.protocol",
+  "commit": null,
+  "dirty": false,
+  "date": "2026-11-21",
+  "study": {
+   "groups": {
+    "trained": [
+     "WinoGrande",
+     "HellaSwag",
+     "ANLI"
+    ],
+    "single_class": [
+     "BRIGHT",
+     "ToolRet",
+     "ACOS"
+    ],
+    "skewed": [
+     "ACOS",
+     "Amazon ESCI",
+     "BRIGHT",
+     "INHOUSE-taxtype",
+     "RAGTruth response-level hallucination",
+     "ToolRet",
+     "iSarcasmEval"
+    ],
+    "jevbench_prefix": "JevBench",
+    "topic": "INHOUSE-topic",
+    "taxtype": "INHOUSE-taxtype"
+   },
+   "display": {
+    "base": "Base",
+    "full": "Release",
+    "offset": "Offset (one mean)",
+    "offset2": "Offset",
+    "centered": "Remainder",
+    "nonmat": "Non-matrix only"
+   },
+   "offset_variant": "offset2",
+   "bootstrap": {
+    "n": 1000,
+    "seed": 0
+   },
+   "split_half": {
+    "n": 200,
+    "seed": 0
+   },
+   "share_min_lo": 1.0,
+   "ceiling": {
+    "points": 0.08,
+    "fraction": 0.5
+   },
+   "min_reliability": 0.2,
+   "overlap_share": 0.2,
+   "examples": {
+    "seed": 0,
+    "per_kind": 2,
+    "max_others": 2
+   },
+   "merges": {
+    "files": [
+     "pilots_qwen2/A_merge.jsonl",
+     "pilots_qwen2/A_polish.jsonl",
+     "pilots_qwen2/A_final_full.jsonl",
+     "pilots/A_merge.jsonl",
+     "pilots/A_polish.jsonl",
+     "pilots/A_final_full.jsonl"
+    ],
+    "di_includes_trained": true,
+    "paper": [
+     {
+      "base": "Qwen3.5-4B",
+      "file": "pilots/A_merge.jsonl",
+      "best": "h2o",
+      "singles": [
+       "h2o",
+       "d3",
+       "torch"
+      ],
+      "averages": [
+       "avg2",
+       "avg3",
+       "avg5"
+      ],
+      "full": "h2o",
+      "halves": [
+       "H+d50_L0-16",
+       "H+d50_L16-32"
+      ]
+     },
+     {
+      "base": "Qwen3.5-2B",
+      "file": "pilots_qwen2/A_merge.jsonl",
+      "best": "joey",
+      "singles": [
+       "joey",
+       "know",
+       "nano"
+      ],
+      "averages": [
+       "avg2",
+       "avg3",
+       "avg5"
+      ],
+      "full": "know",
+      "halves": [
+       "K+j50_L0-12",
+       "K+j50_L12-24"
+      ]
+     }
+    ]
+   },
+   "regression_points": 5.0,
+   "direction": {
+    "prompts": 96,
+    "variant": "offset2"
+   }
+  }
+ },
+ "results": {
+  "unit": "differences of accuracy fractions",
+  "skewed": [
+   "Amazon ESCI",
+   "INHOUSE-taxtype",
+   "RAGTruth response-level hallucination",
+   "iSarcasmEval"
+  ],
+  "regressions": [
+   {
+    "name": "H2O-Lightning-4B",
+    "base": "qwen4b",
+    "orig": [
+     "INHOUSE-taxtype",
+     "SGD/SGD-X",
+     "SimpleBench"
+    ],
+    "averaged": [
+     "SGD/SGD-X",
+     "SimpleBench"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.16666666666666663,
+      "reversed": 0.11666666666666681,
+      "averaged": 0.14166666666666672
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.13333333333333341,
+      "reversed": 0.18666666666666665,
+      "averaged": 0.026666666666666616
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.19999999999999996,
+      "reversed": 0.06666666666666687,
+      "averaged": 0.13333333333333341
+     },
+     "iSarcasmEval": {
+      "orig": 0.13333333333333341,
+      "reversed": 0.16666666666666663,
+      "averaged": 0.15000000000000002
+     }
+    }
+   },
+   {
+    "name": "StartLux-4B",
+    "base": "qwen4b",
+    "orig": [
+     "SimpleBench"
+    ],
+    "averaged": [
+     "SimpleBench"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.1333333333333333,
+      "reversed": 0.08333333333333348,
+      "averaged": 0.10833333333333339
+     },
+     "INHOUSE-taxtype": {
+      "orig": 0.010000000000000009,
+      "reversed": 0.18333333333333313,
+      "averaged": 0.09666666666666657
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.29999999999999993,
+      "reversed": 0.20000000000000007,
+      "averaged": 0.25
+     },
+     "iSarcasmEval": {
+      "orig": 0.15000000000000002,
+      "reversed": 0.15000000000000002,
+      "averaged": 0.15000000000000002
+     }
+    }
+   },
+   {
+    "name": "StartLux-4B-AT",
+    "base": "qwen4b",
+    "orig": [
+     "SimpleBench"
+    ],
+    "averaged": [
+     "SimpleBench"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.1499999999999999,
+      "reversed": 0.10000000000000009,
+      "averaged": 0.125
+     },
+     "INHOUSE-taxtype": {
+      "orig": 0.010000000000000009,
+      "reversed": 0.18999999999999995,
+      "averaged": 0.09999999999999998
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.31666666666666665,
+      "reversed": 0.21666666666666679,
+      "averaged": 0.2666666666666667
+     },
+     "iSarcasmEval": {
+      "orig": 0.18333333333333335,
+      "reversed": 0.16666666666666652,
+      "averaged": 0.17499999999999993
+     }
+    }
+   },
+   {
+    "name": "karpo-4B",
+    "base": "qwen4b",
+    "orig": [
+     "CRUXEval"
+    ],
+    "averaged": [
+     "CRUXEval"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.11666666666666659,
+      "reversed": 0.01666666666666694,
+      "averaged": 0.06666666666666676
+     },
+     "INHOUSE-taxtype": {
+      "orig": 0.010000000000000009,
+      "reversed": 0.21333333333333315,
+      "averaged": 0.11166666666666658
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.2833333333333333,
+      "reversed": 0.18333333333333346,
+      "averaged": 0.2333333333333334
+     },
+     "iSarcasmEval": {
+      "orig": 0.16666666666666674,
+      "reversed": 0.19999999999999996,
+      "averaged": 0.18333333333333335
+     }
+    }
+   },
+   {
+    "name": "zils-mini",
+    "base": "qwen4b",
+    "orig": [],
+    "averaged": [
+     "INHOUSE-taxtype"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.04999999999999993,
+      "reversed": 0.01666666666666694,
+      "averaged": 0.03333333333333344
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.00666666666666671,
+      "reversed": -0.09333333333333338,
+      "averaged": -0.050000000000000044
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.19999999999999996,
+      "reversed": 0.06666666666666687,
+      "averaged": 0.13333333333333341
+     },
+     "iSarcasmEval": {
+      "orig": 0.1166666666666667,
+      "reversed": 0.1166666666666667,
+      "averaged": 0.1166666666666667
+     }
+    }
+   },
+   {
+    "name": "d3-mini",
+    "base": "qwen4b",
+    "orig": [
+     "MMLU",
+     "SGD/SGD-X"
+    ],
+    "averaged": [
+     "MMLU",
+     "SGD/SGD-X"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.04999999999999993,
+      "reversed": 0.03333333333333355,
+      "averaged": 0.04166666666666674
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.01333333333333342,
+      "reversed": -0.06333333333333346,
+      "averaged": -0.03833333333333344
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.25,
+      "reversed": 0.1333333333333333,
+      "averaged": 0.19166666666666665
+     },
+     "iSarcasmEval": {
+      "orig": 0.1166666666666667,
+      "reversed": 0.1499999999999999,
+      "averaged": 0.1333333333333333
+     }
+    }
+   },
+   {
+    "name": "EpochEcho-4B",
+    "base": "qwen4b",
+    "orig": [
+     "HoVer claim verification",
+     "NLI4CT"
+    ],
+    "averaged": [
+     "HoVer claim verification",
+     "INHOUSE-taxtype",
+     "NLI4CT"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.04999999999999993,
+      "reversed": 0.03333333333333355,
+      "averaged": 0.04166666666666674
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.01333333333333342,
+      "reversed": -0.16666666666666674,
+      "averaged": -0.09000000000000008
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.18333333333333335,
+      "reversed": 0.10000000000000009,
+      "averaged": 0.14166666666666672
+     },
+     "iSarcasmEval": {
+      "orig": 0.13333333333333341,
+      "reversed": 0.18333333333333324,
+      "averaged": 0.15833333333333333
+     }
+    }
+   },
+   {
+    "name": "torchcast-4B",
+    "base": "qwen4b",
+    "orig": [
+     "PhishNChips phishing decisions"
+    ],
+    "averaged": [
+     "INHOUSE-taxtype",
+     "PhishNChips phishing decisions"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.09999999999999998,
+      "reversed": 0.06666666666666676,
+      "averaged": 0.08333333333333337
+     },
+     "INHOUSE-taxtype": {
+      "orig": 0.0033333333333332993,
+      "reversed": -0.2400000000000001,
+      "averaged": -0.1183333333333334
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.23333333333333328,
+      "reversed": 0.13333333333333341,
+      "averaged": 0.18333333333333335
+     },
+     "iSarcasmEval": {
+      "orig": 0.033333333333333326,
+      "reversed": 0.01666666666666672,
+      "averaged": 0.025000000000000022
+     }
+    }
+   },
+   {
+    "name": "rycerzes-4B",
+    "base": "qwen4b",
+    "orig": [
+     "INHOUSE-taxtype",
+     "SimpleBench",
+     "When2Call MCQ"
+    ],
+    "averaged": [
+     "INHOUSE-taxtype",
+     "SimpleBench",
+     "When2Call MCQ"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.033333333333333326,
+      "reversed": -0.033333333333333326,
+      "averaged": 0.0
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.10666666666666669,
+      "reversed": -0.27666666666666684,
+      "averaged": -0.19166666666666676
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.19999999999999996,
+      "reversed": -0.016666666666666607,
+      "averaged": 0.09166666666666667
+     },
+     "iSarcasmEval": {
+      "orig": 0.13333333333333341,
+      "reversed": 0.16666666666666663,
+      "averaged": 0.15000000000000002
+     }
+    }
+   },
+   {
+    "name": "nexus-4B",
+    "base": "qwen4b",
+    "orig": [
+     "CRUXEval",
+     "HoVer claim verification",
+     "SimpleBench",
+     "When2Call MCQ"
+    ],
+    "averaged": [
+     "CRUXEval",
+     "HoVer claim verification",
+     "SimpleBench",
+     "When2Call MCQ"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.06666666666666665,
+      "reversed": 2.220446049250313e-16,
+      "averaged": 0.03333333333333344
+     },
+     "INHOUSE-taxtype": {
+      "orig": 0.013333333333333308,
+      "reversed": 0.04666666666666652,
+      "averaged": 0.029999999999999916
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.19999999999999996,
+      "reversed": 2.220446049250313e-16,
+      "averaged": 0.10000000000000009
+     },
+     "iSarcasmEval": {
+      "orig": 0.050000000000000044,
+      "reversed": -0.08333333333333348,
+      "averaged": -0.01666666666666672
+     }
+    }
+   },
+   {
+    "name": "akiray1-bbh",
+    "base": "qwen4b",
+    "orig": [
+     "CRUXEval",
+     "RAGTruth response-level hallucination",
+     "SimpleBench"
+    ],
+    "averaged": [
+     "CRUXEval",
+     "RAGTruth response-level hallucination",
+     "SimpleBench"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.06666666666666665,
+      "reversed": 2.220446049250313e-16,
+      "averaged": 0.03333333333333344
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.01666666666666672,
+      "reversed": 0.06999999999999995,
+      "averaged": 0.026666666666666616
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": -0.25000000000000006,
+      "reversed": -0.016666666666666607,
+      "averaged": -0.1333333333333333
+     },
+     "iSarcasmEval": {
+      "orig": 0.16666666666666674,
+      "reversed": -0.06666666666666687,
+      "averaged": 0.04999999999999993
+     }
+    }
+   },
+   {
+    "name": "Nullmega-LoRA",
+    "base": "qwen4b",
+    "orig": [
+     "Amazon ESCI",
+     "PhishNChips phishing decisions",
+     "SGD/SGD-X",
+     "SimpleBench"
+    ],
+    "averaged": [
+     "PhishNChips phishing decisions",
+     "SGD/SGD-X",
+     "SimpleBench"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": -0.050000000000000044,
+      "reversed": -0.033333333333333215,
+      "averaged": -0.04166666666666663
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.020000000000000018,
+      "reversed": 0.10999999999999988,
+      "averaged": 0.04499999999999993
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.18333333333333335,
+      "reversed": 0.15000000000000013,
+      "averaged": 0.16666666666666674
+     },
+     "iSarcasmEval": {
+      "orig": 0.15000000000000002,
+      "reversed": 0.15000000000000002,
+      "averaged": 0.15000000000000002
+     }
+    }
+   },
+   {
+    "name": "Intern-Decision-4B",
+    "base": "qwen4b",
+    "orig": [
+     "CRUXEval",
+     "RAGTruth response-level hallucination",
+     "SimpleBench",
+     "When2Call MCQ"
+    ],
+    "averaged": [
+     "CRUXEval",
+     "RAGTruth response-level hallucination",
+     "SimpleBench",
+     "When2Call MCQ"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.033333333333333326,
+      "reversed": -0.016666666666666496,
+      "averaged": 0.008333333333333415
+     },
+     "INHOUSE-taxtype": {
+      "orig": 0.0,
+      "reversed": 0.1566666666666665,
+      "averaged": 0.07833333333333325
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": -0.09999999999999998,
+      "reversed": -0.033333333333333326,
+      "averaged": -0.06666666666666665
+     },
+     "iSarcasmEval": {
+      "orig": 0.13333333333333341,
+      "reversed": 0.016666666666666496,
+      "averaged": 0.07499999999999996
+     }
+    }
+   },
+   {
+    "name": "joey-1",
+    "base": "qwen2b",
+    "orig": [
+     "ARC-Easy",
+     "GPQA Diamond",
+     "INHOUSE-taxtype",
+     "RouterBench"
+    ],
+    "averaged": [
+     "ARC-Easy",
+     "GPQA Diamond",
+     "INHOUSE-taxtype",
+     "RouterBench"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.6333333333333334,
+      "reversed": 0.15000000000000002,
+      "averaged": 0.3916666666666667
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.1266666666666667,
+      "reversed": -0.046666666666666634,
+      "averaged": -0.08666666666666667
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.1333333333333333,
+      "reversed": 0.5166666666666666,
+      "averaged": 0.32499999999999996
+     },
+     "iSarcasmEval": {
+      "orig": 0.38333333333333336,
+      "reversed": 0.6000000000000001,
+      "averaged": 0.4916666666666667
+     }
+    }
+   },
+   {
+    "name": "StartLux-2B",
+    "base": "qwen2b",
+    "orig": [
+     "RouterBench"
+    ],
+    "averaged": [
+     "RouterBench"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.55,
+      "reversed": 0.09999999999999987,
+      "averaged": 0.32499999999999996
+     },
+     "INHOUSE-taxtype": {
+      "orig": 0.08666666666666667,
+      "reversed": 0.08999999999999986,
+      "averaged": 0.08833333333333326
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.16666666666666663,
+      "reversed": 0.5166666666666667,
+      "averaged": 0.3416666666666667
+     },
+     "iSarcasmEval": {
+      "orig": 0.3,
+      "reversed": 0.5,
+      "averaged": 0.4
+     }
+    }
+   },
+   {
+    "name": "karpo-2B",
+    "base": "qwen2b",
+    "orig": [
+     "ARC-Easy",
+     "INHOUSE-taxtype",
+     "SGD/SGD-X"
+    ],
+    "averaged": [
+     "ARC-Easy",
+     "INHOUSE-taxtype",
+     "SGD/SGD-X"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.5666666666666667,
+      "reversed": 0.1333333333333333,
+      "averaged": 0.35
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.15333333333333332,
+      "reversed": -0.41666666666666674,
+      "averaged": -0.28500000000000003
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.1166666666666667,
+      "reversed": 0.4833333333333334,
+      "averaged": 0.30000000000000004
+     },
+     "iSarcasmEval": {
+      "orig": 0.4166666666666667,
+      "reversed": 0.5999999999999999,
+      "averaged": 0.5083333333333333
+     }
+    }
+   },
+   {
+    "name": "KnowLine-2B",
+    "base": "qwen2b",
+    "orig": [],
+    "averaged": [],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.5,
+      "reversed": 0.10000000000000009,
+      "averaged": 0.30000000000000004
+     },
+     "INHOUSE-taxtype": {
+      "orig": 0.026666666666666616,
+      "reversed": -0.020000000000000018,
+      "averaged": 0.0033333333333332993
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.033333333333333326,
+      "reversed": 0.3833333333333334,
+      "averaged": 0.20833333333333337
+     },
+     "iSarcasmEval": {
+      "orig": 0.39999999999999997,
+      "reversed": 0.5833333333333335,
+      "averaged": 0.4916666666666667
+     }
+    }
+   },
+   {
+    "name": "d3-nano",
+    "base": "qwen2b",
+    "orig": [
+     "CLadder",
+     "RouterBench",
+     "SimpleBench"
+    ],
+    "averaged": [
+     "CLadder",
+     "INHOUSE-taxtype",
+     "RouterBench",
+     "SimpleBench"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.41666666666666674,
+      "reversed": -0.01666666666666683,
+      "averaged": 0.19999999999999996
+     },
+     "INHOUSE-taxtype": {
+      "orig": 0.05666666666666664,
+      "reversed": -0.54,
+      "averaged": -0.2416666666666667
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.08333333333333337,
+      "reversed": 0.43333333333333324,
+      "averaged": 0.2583333333333333
+     },
+     "iSarcasmEval": {
+      "orig": 0.11666666666666664,
+      "reversed": 0.36666666666666675,
+      "averaged": 0.2416666666666667
+     }
+    }
+   },
+   {
+    "name": "fort-1-2B",
+    "base": "qwen2b",
+    "orig": [
+     "CLadder",
+     "GPQA Diamond",
+     "HoVer claim verification",
+     "New Yorker caption matching",
+     "PhishNChips phishing decisions"
+    ],
+    "averaged": [
+     "CLadder",
+     "GPQA Diamond",
+     "HoVer claim verification",
+     "INHOUSE-taxtype",
+     "New Yorker caption matching",
+     "PhishNChips phishing decisions"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.43333333333333335,
+      "reversed": 0.033333333333333215,
+      "averaged": 0.23333333333333328
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.026666666666666727,
+      "reversed": -0.2633333333333333,
+      "averaged": -0.14500000000000002
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.08333333333333337,
+      "reversed": 0.43333333333333324,
+      "averaged": 0.2583333333333333
+     },
+     "iSarcasmEval": {
+      "orig": 0.26666666666666666,
+      "reversed": 0.38333333333333325,
+      "averaged": 0.32499999999999996
+     }
+    }
+   },
+   {
+    "name": "Jeff-2B",
+    "base": "qwen2b",
+    "orig": [
+     "CLadder",
+     "GPQA Diamond",
+     "HoVer claim verification",
+     "New Yorker caption matching",
+     "PhishNChips phishing decisions",
+     "SATA-Bench",
+     "SimpleBench"
+    ],
+    "averaged": [
+     "CLadder",
+     "GPQA Diamond",
+     "HoVer claim verification",
+     "INHOUSE-taxtype",
+     "New Yorker caption matching",
+     "PhishNChips phishing decisions",
+     "SATA-Bench",
+     "SimpleBench"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.4833333333333334,
+      "reversed": 0.08333333333333326,
+      "averaged": 0.2833333333333333
+     },
+     "INHOUSE-taxtype": {
+      "orig": 0.033333333333333326,
+      "reversed": -0.4900000000000001,
+      "averaged": -0.2283333333333334
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.1166666666666667,
+      "reversed": 0.46666666666666656,
+      "averaged": 0.29166666666666663
+     },
+     "iSarcasmEval": {
+      "orig": 0.14999999999999997,
+      "reversed": 0.35000000000000003,
+      "averaged": 0.25
+     }
+    }
+   },
+   {
+    "name": "unee-2B",
+    "base": "qwen2b",
+    "orig": [
+     "CLadder",
+     "GPQA Diamond",
+     "HLE",
+     "INHOUSE-taxtype",
+     "PhishNChips phishing decisions",
+     "RAGTruth response-level hallucination",
+     "SimpleBench"
+    ],
+    "averaged": [
+     "CLadder",
+     "GPQA Diamond",
+     "HLE",
+     "INHOUSE-taxtype",
+     "PhishNChips phishing decisions",
+     "RAGTruth response-level hallucination",
+     "SimpleBench"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.4666666666666667,
+      "reversed": 0.06666666666666676,
+      "averaged": 0.2666666666666667
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.06000000000000005,
+      "reversed": -0.32666666666666666,
+      "averaged": -0.19333333333333336
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": -0.38333333333333336,
+      "reversed": 0.2500000000000001,
+      "averaged": -0.06666666666666665
+     },
+     "iSarcasmEval": {
+      "orig": 0.35000000000000003,
+      "reversed": 0.5499999999999998,
+      "averaged": 0.44999999999999996
+     }
+    }
+   },
+   {
+    "name": "JevK5-2B",
+    "base": "qwen2b",
+    "orig": [
+     "FinEntity",
+     "MuSR",
+     "New Yorker caption matching",
+     "RAGTruth response-level hallucination",
+     "SimpleBench"
+    ],
+    "averaged": [
+     "FinEntity",
+     "MuSR",
+     "New Yorker caption matching",
+     "RAGTruth response-level hallucination",
+     "SimpleBench"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.033333333333333354,
+      "reversed": 0.04999999999999993,
+      "averaged": 0.041666666666666685
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.00666666666666671,
+      "reversed": 0.04999999999999993,
+      "averaged": 0.021666666666666612
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": -0.4166666666666667,
+      "reversed": -0.0666666666666666,
+      "averaged": -0.24166666666666664
+     },
+     "iSarcasmEval": {
+      "orig": 0.016666666666666663,
+      "reversed": 0.28333333333333327,
+      "averaged": 0.14999999999999997
+     }
+    }
+   },
+   {
+    "name": "classone-2B",
+    "base": "qwen2b",
+    "orig": [
+     "CLINC150+OOS",
+     "FinEntity",
+     "HoVer claim verification",
+     "MuSR",
+     "New Yorker caption matching",
+     "RAGTruth response-level hallucination",
+     "When2Call MCQ"
+    ],
+    "averaged": [
+     "CLINC150+OOS",
+     "FinEntity",
+     "HoVer claim verification",
+     "MuSR",
+     "New Yorker caption matching",
+     "When2Call MCQ"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.33333333333333337,
+      "reversed": -0.01666666666666672,
+      "averaged": 0.15833333333333333
+     },
+     "INHOUSE-taxtype": {
+      "orig": 0.016666666666666607,
+      "reversed": 0.08666666666666667,
+      "averaged": 0.05166666666666664
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": -0.050000000000000044,
+      "reversed": 0.3833333333333333,
+      "averaged": 0.16666666666666663
+     },
+     "iSarcasmEval": {
+      "orig": 0.13333333333333336,
+      "reversed": 0.1833333333333333,
+      "averaged": 0.15833333333333333
+     }
+    }
+   },
+   {
+    "name": "H2O-Lightning-E4B",
+    "base": "gemma",
+    "orig": [
+     "SGD/SGD-X"
+    ],
+    "averaged": [
+     "INHOUSE-taxtype",
+     "SGD/SGD-X"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.0,
+      "reversed": -0.03333333333333344,
+      "averaged": -0.01666666666666672
+     },
+     "INHOUSE-taxtype": {
+      "orig": 0.006666666666666599,
+      "reversed": -0.18333333333333313,
+      "averaged": -0.08833333333333326
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.44999999999999996,
+      "reversed": 0.25,
+      "averaged": 0.35
+     },
+     "iSarcasmEval": {
+      "orig": 0.3166666666666666,
+      "reversed": -0.15000000000000002,
+      "averaged": 0.08333333333333326
+     }
+    }
+   },
+   {
+    "name": "Smaug-Decisions",
+    "base": "gemma",
+    "orig": [
+     "INHOUSE-topic",
+     "SGD/SGD-X"
+    ],
+    "averaged": [
+     "INHOUSE-taxtype",
+     "INHOUSE-topic",
+     "SGD/SGD-X"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.06666666666666665,
+      "reversed": 0.033333333333333215,
+      "averaged": 0.04999999999999993
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.01333333333333342,
+      "reversed": -0.1433333333333333,
+      "averaged": -0.07833333333333337
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.44999999999999996,
+      "reversed": 0.2666666666666666,
+      "averaged": 0.3583333333333333
+     },
+     "iSarcasmEval": {
+      "orig": 0.4166666666666667,
+      "reversed": -0.050000000000000155,
+      "averaged": 0.18333333333333324
+     }
+    }
+   },
+   {
+    "name": "nischay-1",
+    "base": "gemma",
+    "orig": [
+     "Habermas Machine",
+     "PhishNChips phishing decisions",
+     "SimpleBench"
+    ],
+    "averaged": [
+     "Habermas Machine",
+     "PhishNChips phishing decisions",
+     "SimpleBench"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.1166666666666667,
+      "reversed": 0.06666666666666665,
+      "averaged": 0.09166666666666667
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.01333333333333342,
+      "reversed": -0.033333333333333215,
+      "averaged": -0.023333333333333317
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.4,
+      "reversed": 0.21666666666666667,
+      "averaged": 0.30833333333333335
+     },
+     "iSarcasmEval": {
+      "orig": 0.4166666666666667,
+      "reversed": 0.016666666666666496,
+      "averaged": 0.21666666666666656
+     }
+    }
+   },
+   {
+    "name": "linne-sprout",
+    "base": "gemma",
+    "orig": [
+     "Habermas Machine",
+     "SGD/SGD-X",
+     "SimpleBench"
+    ],
+    "averaged": [
+     "Habermas Machine",
+     "SGD/SGD-X",
+     "SimpleBench"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.08333333333333337,
+      "reversed": 0.033333333333333326,
+      "averaged": 0.05833333333333335
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.0033333333333334103,
+      "reversed": -0.023333333333333206,
+      "averaged": -0.013333333333333308
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.15000000000000002,
+      "reversed": -1.1102230246251565e-16,
+      "averaged": 0.07499999999999996
+     },
+     "iSarcasmEval": {
+      "orig": 0.4333333333333333,
+      "reversed": -0.01666666666666672,
+      "averaged": 0.20833333333333326
+     }
+    }
+   },
+   {
+    "name": "cue-reflex",
+    "base": "gemma",
+    "orig": [
+     "SimpleBench"
+    ],
+    "averaged": [
+     "SimpleBench"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.06666666666666665,
+      "reversed": 0.06666666666666665,
+      "averaged": 0.06666666666666665
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.01333333333333342,
+      "reversed": 0.006666666666666821,
+      "averaged": -0.0033333333333332993
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.16666666666666663,
+      "reversed": 0.033333333333333326,
+      "averaged": 0.09999999999999998
+     },
+     "iSarcasmEval": {
+      "orig": 0.45,
+      "reversed": -0.10000000000000009,
+      "averaged": 0.17499999999999993
+     }
+    }
+   },
+   {
+    "name": "basal-omni",
+    "base": "gemma",
+    "orig": [
+     "BFCL",
+     "Habermas Machine"
+    ],
+    "averaged": [
+     "BFCL",
+     "Habermas Machine"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.06666666666666665,
+      "reversed": 0.033333333333333215,
+      "averaged": 0.04999999999999993
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.00666666666666671,
+      "reversed": -0.06999999999999995,
+      "averaged": -0.03833333333333333
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.31666666666666665,
+      "reversed": 0.1166666666666667,
+      "averaged": 0.21666666666666667
+     },
+     "iSarcasmEval": {
+      "orig": 0.39999999999999997,
+      "reversed": 0.0,
+      "averaged": 0.19999999999999996
+     }
+    }
+   },
+   {
+    "name": "nirnaya-flash",
+    "base": "gemma",
+    "orig": [
+     "BANKING77",
+     "CLINC150+OOS",
+     "INHOUSE-topic"
+    ],
+    "averaged": [
+     "BANKING77",
+     "CLINC150+OOS",
+     "INHOUSE-topic"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.06666666666666665,
+      "reversed": 0.016666666666666607,
+      "averaged": 0.04166666666666663
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.0033333333333334103,
+      "reversed": 0.01333333333333342,
+      "averaged": 0.0050000000000000044
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.1166666666666667,
+      "reversed": -0.06666666666666665,
+      "averaged": 0.025000000000000022
+     },
+     "iSarcasmEval": {
+      "orig": 0.38333333333333336,
+      "reversed": -0.050000000000000044,
+      "averaged": 0.16666666666666663
+     }
+    }
+   },
+   {
+    "name": "jez-large",
+    "base": "gemma",
+    "orig": [
+     "CRUXEval",
+     "GSM8K",
+     "Habermas Machine",
+     "POP909-CL",
+     "PhishNChips phishing decisions"
+    ],
+    "averaged": [
+     "CRUXEval",
+     "GSM8K",
+     "Habermas Machine",
+     "POP909-CL",
+     "PhishNChips phishing decisions"
+    ],
+    "skewed_gain": {
+     "Amazon ESCI": {
+      "orig": 0.033333333333333326,
+      "reversed": 0.01666666666666672,
+      "averaged": 0.025000000000000022
+     },
+     "INHOUSE-taxtype": {
+      "orig": -0.0033333333333334103,
+      "reversed": 0.01333333333333342,
+      "averaged": 0.0050000000000000044
+     },
+     "RAGTruth response-level hallucination": {
+      "orig": 0.3833333333333333,
+      "reversed": 0.18333333333333335,
+      "averaged": 0.2833333333333333
+     },
+     "iSarcasmEval": {
+      "orig": 0.28333333333333327,
+      "reversed": -0.08333333333333326,
+      "averaged": 0.09999999999999998
+     }
+    }
+   }
+  ],
+  "verdicts": {
+   "releases_changed": 11,
+   "removed": 3,
+   "added": 8,
+   "total_orig": 91,
+   "total_averaged": 96,
+   "n_releases": 31
+  },
+  "overlap_summary": {
+   "n_releases": 27,
+   "n_higher_on_overlap": 21,
+   "mean_diff": 0.01902006172839506,
+   "mean_overlap": 0.06882716049382714,
+   "mean_other": 0.049807098765432094
+  },
+  "single_class": {
+   "ACOS": {
+    "n": 120,
+    "top_share": 0.9916666666666667
+   },
+   "BRIGHT": {
+    "n": 115,
+    "top_share": 1.0
+   },
+   "ToolRet": {
+    "n": 117,
+    "top_share": 1.0
+   }
+  },
+  "overlap": {
+   "share": {
+    "ACOS": 0.0,
+    "ANLI": 0.6916666666666667,
+    "API-Bank": 0.0,
+    "ARC-Challenge": 0.0,
+    "ARC-Easy": 0.025,
+    "Amazon ESCI": 0.05,
+    "BANKING77": 0.0,
+    "BBH fixed-option tasks": 0.0,
+    "BFCL": 0.0,
+    "BPoMP": 0.0,
+    "BRIGHT": 0.016666666666666666,
+    "CLINC150+OOS": 0.0,
+    "CLadder": 0.0,
+    "CRUXEval": 0.0,
+    "ChessBench": 0.0,
+    "ContractNLI": 0.9833333333333333,
+    "FinEntity": 0.0,
+    "GPQA Diamond": 0.0,
+    "GSM8K": 0.0,
+    "HLE": 0.016666666666666666,
+    "Habermas Machine": 0.0,
+    "HellaSwag": 0.016666666666666666,
+    "HoVer claim verification": 0.25833333333333336,
+    "Home appliance simulator": 0.0,
+    "Humicroedit": 0.0,
+    "INHOUSE-taxtype": 0.0,
+    "INHOUSE-topic": 0.0,
+    "JevBench-easy": 0.0,
+    "JevBench-hard": 0.009009009009009009,
+    "JevBench-original": 0.0,
+    "MMLU": 0.1,
+    "MMLU-Pro": 0.016666666666666666,
+    "MuSR": 0.0,
+    "NLI4CT": 0.425,
+    "New Yorker caption matching": 0.0,
+    "POP909-CL": 0.0,
+    "PhishNChips phishing decisions": 0.0,
+    "RAGTruth response-level hallucination": 0.35833333333333334,
+    "RouterBench": 0.10833333333333334,
+    "SATA-Bench": 0.31666666666666665,
+    "SGD/SGD-X": 0.016666666666666666,
+    "SimpleBench": 0.0,
+    "ToolRet": 0.0,
+    "VAST": 0.0,
+    "When2Call MCQ": 0.025,
+    "WinoGrande": 0.24166666666666667,
+    "cfcolor": 0.0,
+    "iSarcasmEval": 0.0
+   },
+   "high": [
+    "ANLI",
+    "ContractNLI",
+    "HoVer claim verification",
+    "NLI4CT",
+    "RAGTruth response-level hallucination",
+    "SATA-Bench",
+    "WinoGrande"
+   ],
+   "threshold": 0.2,
+   "items_hit": 441,
+   "remainder": [
+    {
+     "name": "H2O-Lightning-4B",
+     "base": "qwen4b",
+     "overlap": 0.13690476190476192,
+     "other": 0.12473958333333332
+    },
+    {
+     "name": "StartLux-4B",
+     "base": "qwen4b",
+     "overlap": 0.1476190476190476,
+     "other": 0.11302083333333333
+    },
+    {
+     "name": "StartLux-4B-AT",
+     "base": "qwen4b",
+     "overlap": 0.10119047619047618,
+     "other": 0.11302083333333333
+    },
+    {
+     "name": "karpo-4B",
+     "base": "qwen4b",
+     "overlap": 0.20595238095238094,
+     "other": 0.13020833333333331
+    },
+    {
+     "name": "zils-mini",
+     "base": "qwen4b",
+     "overlap": 0.07261904761904765,
+     "other": 0.06145833333333333
+    },
+    {
+     "name": "d3-mini",
+     "base": "qwen4b",
+     "overlap": 0.08214285714285714,
+     "other": 0.052864583333333326
+    },
+    {
+     "name": "EpochEcho-4B",
+     "base": "qwen4b",
+     "overlap": 0.05238095238095237,
+     "other": 0.04140624999999999
+    },
+    {
+     "name": "torchcast-4B",
+     "base": "qwen4b",
+     "overlap": 0.06904761904761905,
+     "other": 0.028124999999999994
+    },
+    {
+     "name": "rycerzes-4B",
+     "base": "qwen4b",
+     "overlap": 0.003571428571428575,
+     "other": 0.01536458333333332
+    },
+    {
+     "name": "nexus-4B",
+     "base": "qwen4b",
+     "overlap": 0.010714285714285747,
+     "other": 0.026041666666666657
+    },
+    {
+     "name": "Nullmega-LoRA",
+     "base": "qwen4b",
+     "overlap": 0.00833333333333335,
+     "other": 0.0010416666666666708
+    },
+    {
+     "name": "StartLux-2B",
+     "base": "qwen2b",
+     "overlap": 0.19166666666666665,
+     "other": 0.15286458333333336
+    },
+    {
+     "name": "KnowLine-2B",
+     "base": "qwen2b",
+     "overlap": 0.14285714285714285,
+     "other": 0.125
+    },
+    {
+     "name": "d3-nano",
+     "base": "qwen2b",
+     "overlap": 0.07857142857142854,
+     "other": 0.06744791666666666
+    },
+    {
+     "name": "fort-1-2B",
+     "base": "qwen2b",
+     "overlap": 0.035714285714285705,
+     "other": 0.026822916666666655
+    },
+    {
+     "name": "Jeff-2B",
+     "base": "qwen2b",
+     "overlap": 0.055952380952380934,
+     "other": 0.0028645833333333323
+    },
+    {
+     "name": "unee-2B",
+     "base": "qwen2b",
+     "overlap": 0.030952380952380946,
+     "other": 0.009375000000000005
+    },
+    {
+     "name": "JevK5-2B",
+     "base": "qwen2b",
+     "overlap": 0.011904761904761902,
+     "other": 0.011718750000000003
+    },
+    {
+     "name": "classone-2B",
+     "base": "qwen2b",
+     "overlap": -0.009523809523809521,
+     "other": -0.0018229166666666637
+    },
+    {
+     "name": "H2O-Lightning-E4B",
+     "base": "gemma",
+     "overlap": 0.14166666666666666,
+     "other": 0.08151041666666664
+    },
+    {
+     "name": "Smaug-Decisions",
+     "base": "gemma",
+     "overlap": 0.11190476190476192,
+     "other": 0.05624999999999998
+    },
+    {
+     "name": "nischay-1",
+     "base": "gemma",
+     "overlap": 0.06904761904761904,
+     "other": 0.03177083333333333
+    },
+    {
+     "name": "linne-sprout",
+     "base": "gemma",
+     "overlap": 0.07261904761904761,
+     "other": 0.01588541666666667
+    },
+    {
+     "name": "cue-reflex",
+     "base": "gemma",
+     "overlap": -0.001190476190476218,
+     "other": 0.012239583333333331
+    },
+    {
+     "name": "basal-omni",
+     "base": "gemma",
+     "overlap": 1.586032892321652e-17,
+     "other": 0.04270833333333332
+    },
+    {
+     "name": "nirnaya-flash",
+     "base": "gemma",
+     "overlap": 0.01785714285714285,
+     "other": 0.008593750000000002
+    },
+    {
+     "name": "jez-large",
+     "base": "gemma",
+     "overlap": 0.017857142857142867,
+     "other": -0.005729166666666664
+    }
+   ]
+  },
+  "distill_vs_h2o_remainder_r": -0.30003121656440923,
+  "n_bench": 36,
+  "distill": {
+   "bench": [
+    "ARC-Challenge",
+    "ARC-Easy",
+    "Amazon ESCI",
+    "BANKING77",
+    "BBH fixed-option tasks",
+    "BFCL",
+    "BPoMP",
+    "CLINC150+OOS",
+    "CLadder",
+    "CRUXEval",
+    "ChessBench",
+    "ContractNLI",
+    "FinEntity",
+    "GPQA Diamond",
+    "GSM8K",
+    "HLE",
+    "Habermas Machine",
+    "HoVer claim verification",
+    "Home appliance simulator",
+    "Humicroedit",
+    "MMLU",
+    "MMLU-Pro",
+    "MuSR",
+    "NLI4CT",
+    "New Yorker caption matching",
+    "POP909-CL",
+    "PhishNChips phishing decisions",
+    "RAGTruth response-level hallucination",
+    "RouterBench",
+    "SATA-Bench",
+    "SGD/SGD-X",
+    "SimpleBench",
+    "VAST",
+    "When2Call MCQ",
+    "cfcolor",
+    "iSarcasmEval"
+   ],
+   "distill_minus_clean": [
+    0.0,
+    0.008333333333333304,
+    0.12083333333333324,
+    0.07499999999999996,
+    0.01666666666666672,
+    -0.01680672268907557,
+    0.09999999999999998,
+    0.04999999999999993,
+    0.04999999999999993,
+    0.00833333333333336,
+    -0.008333333333333331,
+    0.022471910112359605,
+    -0.04166666666666663,
+    -0.025000000000000022,
+    -0.008333333333333304,
+    0.0,
+    0.00833333333333336,
+    -0.04166666666666674,
+    -0.022727272727272818,
+    0.025000000000000022,
+    0.008333333333333304,
+    0.04999999999999999,
+    -0.008333333333333304,
+    0.0,
+    0.04999999999999993,
+    0.0,
+    0.008333333333333304,
+    0.0,
+    -0.020202020202020207,
+    0.09243697478991597,
+    0.2916666666666667,
+    0.2,
+    -0.1416666666666666,
+    -0.025423728813559365,
+    -0.09166666666666667,
+    0.07500000000000007
+   ],
+   "h2o_extra": [
+    0.016666666666666607,
+    0.033333333333333326,
+    0.1166666666666667,
+    0.21666666666666667,
+    0.15000000000000002,
+    -0.01666666666666672,
+    0.18333333333333335,
+    0.06666666666666665,
+    0.13333333333333341,
+    0.06666666666666665,
+    0.06666666666666668,
+    0.1166666666666667,
+    0.06666666666666665,
+    0.1166666666666667,
+    0.16666666666666669,
+    0.1,
+    0.3333333333333333,
+    0.29999999999999993,
+    0.09999999999999998,
+    0.08333333333333326,
+    -0.06666666666666665,
+    0.050000000000000044,
+    0.21666666666666667,
+    0.0,
+    0.1166666666666667,
+    0.7916666666666666,
+    0.16666666666666663,
+    0.19166666666666676,
+    -0.016666666666666663,
+    0.01666666666666672,
+    0.0,
+    -0.1,
+    0.2666666666666666,
+    0.20000000000000007,
+    0.16666666666666663,
+    0.033333333333333326
+   ]
+  }
+ }
+}

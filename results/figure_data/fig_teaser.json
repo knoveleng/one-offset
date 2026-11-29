@@ -1,0 +1,300 @@
+{
+ "a": [
+  {
+   "base": "qwen4b",
+   "name": "H2O-Lightning-4B",
+   "release_gain": 21.22685185185186,
+   "offset_gain": 8.865740740740746,
+   "exception": false
+  },
+  {
+   "base": "qwen4b",
+   "name": "StartLux-4B",
+   "release_gain": 22.52314814814813,
+   "offset_gain": 10.671296296296306,
+   "exception": false
+  },
+  {
+   "base": "qwen4b",
+   "name": "StartLux-4B-AT",
+   "release_gain": 21.759259259259256,
+   "offset_gain": 10.162037037037031,
+   "exception": false
+  },
+  {
+   "base": "qwen4b",
+   "name": "karpo-4B",
+   "release_gain": 19.953703703703706,
+   "offset_gain": 5.717592592592579,
+   "exception": false
+  },
+  {
+   "base": "qwen4b",
+   "name": "zils-mini",
+   "release_gain": 13.634259259259252,
+   "offset_gain": 7.592592592592585,
+   "exception": false
+  },
+  {
+   "base": "qwen4b",
+   "name": "d3-mini",
+   "release_gain": 13.287037037037042,
+   "offset_gain": 7.96296296296296,
+   "exception": false
+  },
+  {
+   "base": "qwen4b",
+   "name": "EpochEcho-4B",
+   "release_gain": 12.89351851851851,
+   "offset_gain": 9.027777777777768,
+   "exception": false
+  },
+  {
+   "base": "qwen4b",
+   "name": "torchcast-4B",
+   "release_gain": 11.805555555555557,
+   "offset_gain": 8.379629629629637,
+   "exception": false
+  },
+  {
+   "base": "qwen4b",
+   "name": "rycerzes-4B",
+   "release_gain": 11.782407407407403,
+   "offset_gain": 10.300925925925942,
+   "exception": false
+  },
+  {
+   "base": "qwen4b",
+   "name": "nexus-4B",
+   "release_gain": 8.125000000000004,
+   "offset_gain": 5.740740740740735,
+   "exception": false
+  },
+  {
+   "base": "qwen4b",
+   "name": "akiray1-bbh",
+   "release_gain": 5.625000000000013,
+   "offset_gain": 0.8796296296296191,
+   "exception": true
+  },
+  {
+   "base": "qwen4b",
+   "name": "Nullmega-LoRA",
+   "release_gain": 5.439814814814792,
+   "offset_gain": 5.185185185185192,
+   "exception": false
+  },
+  {
+   "base": "qwen4b",
+   "name": "Intern-Decision-4B",
+   "release_gain": 4.375000000000007,
+   "offset_gain": 1.8287037037037046,
+   "exception": true
+  },
+  {
+   "base": "qwen2b",
+   "name": "joey-1",
+   "release_gain": 24.86111111111111,
+   "offset_gain": -10.486111111111118,
+   "exception": true
+  },
+  {
+   "base": "qwen2b",
+   "name": "StartLux-2B",
+   "release_gain": 24.25925925925926,
+   "offset_gain": 8.148148148148149,
+   "exception": false
+  },
+  {
+   "base": "qwen2b",
+   "name": "karpo-2B",
+   "release_gain": 21.712962962962955,
+   "offset_gain": -2.2916666666666696,
+   "exception": true
+  },
+  {
+   "base": "qwen2b",
+   "name": "KnowLine-2B",
+   "release_gain": 21.365740740740748,
+   "offset_gain": 8.680555555555546,
+   "exception": false
+  },
+  {
+   "base": "qwen2b",
+   "name": "d3-nano",
+   "release_gain": 14.050925925925927,
+   "offset_gain": 7.314814814814818,
+   "exception": false
+  },
+  {
+   "base": "qwen2b",
+   "name": "fort-1-2B",
+   "release_gain": 9.259259259259267,
+   "offset_gain": 6.365740740740733,
+   "exception": false
+  },
+  {
+   "base": "qwen2b",
+   "name": "Jeff-2B",
+   "release_gain": 7.824074074074073,
+   "offset_gain": 6.481481481481477,
+   "exception": false
+  },
+  {
+   "base": "qwen2b",
+   "name": "unee-2B",
+   "release_gain": 7.222222222222219,
+   "offset_gain": 5.833333333333346,
+   "exception": false
+  },
+  {
+   "base": "qwen2b",
+   "name": "JevK5-2B",
+   "release_gain": 3.518518518518532,
+   "offset_gain": 2.384259259259258,
+   "exception": false
+  },
+  {
+   "base": "qwen2b",
+   "name": "classone-2B",
+   "release_gain": 3.194444444444444,
+   "offset_gain": 3.1712962962963,
+   "exception": false
+  },
+  {
+   "base": "gemma",
+   "name": "H2O-Lightning-E4B",
+   "release_gain": 16.527777777777786,
+   "offset_gain": 7.453703703703695,
+   "exception": false
+  },
+  {
+   "base": "gemma",
+   "name": "Smaug-Decisions",
+   "release_gain": 14.282407407407405,
+   "offset_gain": 7.847222222222216,
+   "exception": false
+  },
+  {
+   "base": "gemma",
+   "name": "nischay-1",
+   "release_gain": 11.435185185185182,
+   "offset_gain": 7.870370370370372,
+   "exception": false
+  },
+  {
+   "base": "gemma",
+   "name": "linne-sprout",
+   "release_gain": 9.37500000000001,
+   "offset_gain": 6.967592592592586,
+   "exception": false
+  },
+  {
+   "base": "gemma",
+   "name": "cue-reflex",
+   "release_gain": 9.027777777777779,
+   "offset_gain": 7.731481481481472,
+   "exception": false
+  },
+  {
+   "base": "gemma",
+   "name": "basal-omni",
+   "release_gain": 8.449074074074082,
+   "offset_gain": 4.513888888888895,
+   "exception": false
+  },
+  {
+   "base": "gemma",
+   "name": "nirnaya-flash",
+   "release_gain": 4.374999999999996,
+   "offset_gain": 3.2638888888888884,
+   "exception": false
+  },
+  {
+   "base": "gemma",
+   "name": "jez-large",
+   "release_gain": 2.199074074074081,
+   "offset_gain": 2.592592592592602,
+   "exception": false
+  }
+ ],
+ "b": {
+  "qwen4b": {
+   "release_gains": [
+    21.22685185185186,
+    22.52314814814813,
+    21.759259259259256,
+    19.953703703703706,
+    13.634259259259252,
+    13.287037037037042,
+    12.89351851851851,
+    11.805555555555557,
+    11.782407407407403,
+    8.125000000000004,
+    5.625000000000013,
+    5.439814814814792,
+    4.375000000000007
+   ],
+   "bias": [
+    0.09259259259257746,
+    -1.2731481481481348,
+    1.3657407407407396
+   ],
+   "shared_offset": [
+    10.462962962962962,
+    8.40277777777777,
+    12.569444444444422
+   ]
+  },
+  "qwen2b": {
+   "release_gains": [
+    24.86111111111111,
+    24.25925925925926,
+    21.712962962962955,
+    21.365740740740748,
+    14.050925925925927,
+    9.259259259259267,
+    7.824074074074073,
+    7.222222222222219,
+    3.518518518518532,
+    3.194444444444444
+   ],
+   "bias": [
+    1.2037037037037124,
+    -0.30092592592592715,
+    2.593171296296305
+   ],
+   "shared_offset": [
+    8.79629629629629,
+    6.504629629629659,
+    11.065972222222218
+   ]
+  },
+  "gemma": {
+   "release_gains": [
+    16.527777777777786,
+    14.282407407407405,
+    11.435185185185182,
+    9.37500000000001,
+    9.027777777777779,
+    8.449074074074082,
+    4.374999999999996,
+    2.199074074074081
+   ],
+   "bias": [
+    0.23148148148146586,
+    -1.2268518518518514,
+    1.6672453703703856
+   ],
+   "shared_offset": [
+    8.842592592592592,
+    6.874421296296293,
+    10.76446759259262
+   ]
+  }
+ },
+ "plateau": [
+  4.513888888888895,
+  10.671296296296306
+ ]
+}

@@ -1,0 +1,237 @@
+# config/default.yaml — the only config file. Every tunable value and every display name lives here.
+# GPU stages and analyses read it through pipeline/config.py; change a value for one run with --set dotted.path=value.
+
+# Facts the code cannot derive: where things are.
+paths:
+  runs: runs                       # stage outputs (per-item label log-probs), one folder per base: runs/pilots<tag>
+  survey: runs/survey              # weight-difference statistics per release (pipeline stage `survey`)
+  contamination: runs/ctrl/contamination_tasksource.json
+  items: runs/gapmap/items.jsonl
+  jevbench: /workspace/readout/data/processed/jevbench.jsonl          # on the GPU box; a copy in data/sources/
+  di_kit: /workspace/ext/decision-index
+  di_suite: /workspace/ext/di-work/suite-0.3
+  hf_hub: /workspace/.cache/huggingface/hub
+  archive_data: /workspace/archive/decision-v0-2026-11-06/data   # the public evaluation items (Decision Index rows and JevBench), one prompt each
+  analysis: results/analysis       # every number the paper uses
+  previews: results/previews
+  paper_figures: paper/figures
+  paper_tables: paper/tables
+
+# Bases: the untuned models every release is compared with. tag = suffix of the stage-output folders.
+# other: the reference third-party release of the earlier phase; key: prefix of text-model weights; targets: the
+# matrices our LoRA adapters train (regex). nemo and lfm are used only by the earlier mechanism runs.
+bases:
+  qwen4b:
+    {name: Qwen3.5-4B, repo: Qwen/Qwen3.5-4B, tag: "", layers: 32, width: 2560, other: h2oai/h2o-lightning-4b,
+     key: model.language_model.,
+     targets: '.*\.(q_proj|k_proj|v_proj|o_proj|in_proj_qkv|in_proj_z|in_proj_a|in_proj_b|out_proj|gate_proj|up_proj|down_proj)'}
+  qwen2b:
+    {name: Qwen3.5-2B, repo: Qwen/Qwen3.5-2B, tag: _qwen2, layers: 24, width: 2048,
+     other: chaoliangUNSW/Jev-Style-2B-Decision-v4, key: model.language_model.,
+     targets: '.*\.(q_proj|k_proj|v_proj|o_proj|in_proj_qkv|in_proj_z|in_proj_a|in_proj_b|out_proj|gate_proj|up_proj|down_proj)'}
+  gemma:
+    {name: Gemma-4-E4B, repo: google/gemma-4-E4B-it, tag: _gemma, layers: 42, width: 2560, other: h2oai/h2o-lightning-e4b,
+     key: model.language_model., targets: '.*language_model.*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)'}
+  nemo:
+    {name: Nemotron-3-Nano-4B, repo: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16, tag: _nemo, layers: 42, width: 3136,
+     other: h2oai/h2o-lightning-4b-nemotron-nano, key: backbone.,
+     targets: '.*\.(q_proj|k_proj|v_proj|o_proj|in_proj|out_proj|up_proj|down_proj)'}
+  lfm:
+    {name: LFM3-VL-2B, repo: LiquidAI/LFM3-VL-2B, tag: _lfm, layers: 24, width: 2048, other: LiquidAI/d1-2B,
+     key: model.language_model., targets: '.*\.(in_proj|out_proj|w1|w2|w3|q_proj|k_proj|v_proj|o_proj|gate_proj)'}
+
+# Shared compute settings.
+resources:
+  gpu_util: 0.90                   # vLLM gpu_memory_utilization (one 20 GB card)
+
+# The one unit of work an invocation runs. Every stage reads its parameters from defaults.<stage>; change them with
+# --set defaults.<stage>.<param>=value. The CLI writes the resolved config next to the run's log.
+run:
+  base: qwen4b                     # which bases entry the GPU stages load
+  device: cuda                     # cpu for smoke tests while the GPU is busy
+  cache_only: false                # true: loading a model is an error (analyses and regression checks)
+  force: false                     # false: a stage whose outputs all exist is skipped without loading a model
+
+# Released decision models (Hub tag `decision-model`, fine-tunes of the base, one per group, in download order).
+# name: the display name used in every table and figure.
+releases:
+  qwen4b:
+    - {repo: h2oai/h2o-lightning-4b, name: H2O-Lightning-4B}
+    - {repo: startlux-models/StartLux-Decision-v1.1-4B-Instant, name: StartLux-4B}
+    - {repo: startlux-models/StartLux-Decision-v1.1-4B-AutoThink, name: StartLux-4B-AT}
+    - {repo: MachinePulseAI/karpo-decision-4B, name: karpo-4B}
+    - {repo: qhoenix/zils-mini-decision-t6p, name: zils-mini}
+    - {repo: vllm-sr/d3-mini, name: d3-mini}
+    - {repo: EpochEcho/decision-4b-preview, name: EpochEcho-4B}
+    - {repo: torchcast-ai/torchcast-decision-4b, name: torchcast-4B}
+    - {repo: rycerzes/Qwen3.5-4B-Decision, name: rycerzes-4B}
+    - {repo: zackyalgiffari/nexus-decision-4b, name: nexus-4B}
+    - {repo: akiray1/qwen3.5-4b-decision-bbh-1m-cosine-epoch2, name: akiray1-bbh}
+    - {repo: Nullmega/decision-qwen3.5-4B_lora, name: Nullmega-LoRA}
+    - {repo: internlm/Intern-Decision-4B, name: Intern-Decision-4B}
+  qwen2b:
+    - {repo: baselabs/joey-1, name: joey-1}
+    - {repo: startlux-models/StartLux-Decision-v1.1-2B-Instant, name: StartLux-2B}
+    - {repo: MachinePulseAI/karpo-decision-2B, name: karpo-2B}
+    - {repo: PelaAI/KnowLine-2B-Gen1, name: KnowLine-2B}
+    - {repo: vllm-sr/d3-nano, name: d3-nano}
+    - {repo: teximal/fort-1-2b, name: fort-1-2B}
+    - {repo: jeff-legacy/Jeff-Qwen3.5-2B, name: Jeff-2B}
+    - {repo: uneeverse/unee-2b, name: unee-2B}
+    - {repo: alibiserikbay/JevK5-2B, name: JevK5-2B}
+    - {repo: devops-thiago/classone-qwen3.5-2b, name: classone-2B}
+  gemma:
+    - {repo: h2oai/h2o-lightning-e4b, name: H2O-Lightning-E4B}
+    - {repo: abacusai/Smaug-Decisions, name: Smaug-Decisions}
+    - {repo: Ajeet-001/nischay-1, name: nischay-1}
+    - {repo: PNPM244/linne-sprout-1-0, name: linne-sprout}
+    - {repo: oidlabs/cue-reflex-4B, name: cue-reflex}
+    - {repo: Remek/basal-omni-1.0-mini, name: basal-omni}
+    - {repo: Darkrider/nirnaya-flash-1.0, name: nirnaya-flash}
+    - {repo: pragmaticfrontier/jez-large-1.0.0, name: jez-large}
+
+# Every stage's parameters (python -m pipeline.cli <stage>; override with --set defaults.<stage>.<param>=value).
+# null = must be set for the run (e.g. the repos to split).
+defaults:
+  survey: {repos: null}
+  split: {repos: null, per: 60, ih: 300, ncal: 300, maxtok: 3000, scale: 0.0, modes: 'base,nonmat,full,offset,offset2,centered',
+    tag: '', save_bias: false, shift: false}
+  uoffset:
+    models: null
+    loo: []
+    kcurve: false
+    scaled: []
+    out: A_uoffset.jsonl
+    per: 60
+    ih: 300
+    maxtok: 3000
+  repair: {R: 64, ncal: 300, maxtok: 3000, limit: 0, other: h2o, modes: 'base,full,offset,offset2,centered,rank1,rank4'}
+  const: {arm: T_r1_lr10, ncal: 300, maxtok: 3000, layers: '', limit: 0, spans: false}
+  lora: {per: 60, audit: false, maxtok: 3000, other: h2o, R: 64, flip: false, ablate: false, ranks: ''}
+  train: {cmd: null, teacher: h2o, src: K32c, dst: K32h, soft: false, teacher_hard: false, h2o: false, arm: T, n_shared: 5000,
+    n_target: 3000, r: 64, lr: 0.0001, epochs: 2, budget: 12000, seed: 0, tag: '', max_steps: 0, init_merge: '', offset: false}
+  bigdata: {cmd: null, cap: 2500}
+  merge: {cfg: null, per: 60, ih: 300, maxtok: 3000, out: A_merge.jsonl}
+  polish:
+    cmd: null
+    merge: ''
+    ingredients: []
+    pool: 16000
+    arm: P8
+    n: 8000
+    cap: 30
+  gapmap: {cmd: null, per: 120, seed: 0, model: Qwen/Qwen3.5-4B, tag: qwen4b, mode: onepass, budget: 4096, max_prompt: 28000,
+    seqs: 64, limit: 0}
+  inhouse:
+    cmd: null
+    model: Qwen/Qwen3.5-4B
+    tag: qwen4b
+    mode: onepass
+    split: all
+    tasks: [topic, taxtype, complexity]
+    budget: 4096
+    seqs: 64
+    latency: 0
+    quant: ''
+
+# Training-data recipe constants shared by the data builders.
+data:
+  filler_sources: [aegis, boolq, hotpot_qa, squad_v2, helpsteer3, legalbench, maud, musique, quality, sharc, tatqa]
+  max_item_tokens: 1600            # training prompts longer than this are dropped
+
+# Releases run through the split but not analysed, with the reason printed in the appendix.
+excluded:
+  gemma:
+    - {repo: Worthify/Decision-1-E4B, name: Decision-1-E4B, reason: no gain under the common readout}
+    - {repo: johannhartmann/gemma-4-E4B-it-unsloth-bnb-4bit_qlora_typed-decisions-de, name: typed-decisions-de, reason: no gain under the common readout}
+    - {repo: devops-thiago/classone-gemma4-e4b, name: classone-E4B, reason: below the base under the common prompt}
+    - {repo: avrik-ai/Avrik-Lite-4B, name: Avrik-Lite, reason: text weights identical to the base}
+  qwen2b:
+    - {repo: chaoliangUNSW/Jev-Style-2B-Decision-v3, name: Jev-Style-2B-v3, reason: below the base under the common prompt}
+    - {repo: chaoliangUNSW/Jev-Style-2B-Decision-v4, name: Jev-Style-2B-v4, reason: below the base under the common prompt}
+    - {repo: chaoliangUNSW/Jev-Style-2B-Decision-v4.2, name: Jev-Style-2B-v4.2, reason: below the base under the common prompt}
+
+# Fine-tunes of the same bases that are not decision models (the specificity control).
+controls:
+  qwen4b:
+    - {repo: ccore/Qwen3.5-4B-3D-Coder, name: 3D-Coder, purpose: code}
+    - {repo: huihui-ai/Huihui-Qwen3.5-4B-abliterated, name: Abliterated-4B, purpose: refusal removal}
+    - {repo: xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic, name: Distill-4B, purpose: reasoning distillation}
+    - {repo: jica98/qwen3.5-4B-super-coder, name: Super-Coder, purpose: code}
+  qwen2b:
+    - {repo: AlioLeuchtmann/qwen-3.5-sql-27B-Distill-2B, name: SQL-Distill-2B, purpose: text-to-SQL distillation}
+    - {repo: OpenMed/Qwen3.5-2B-MedVL, name: MedVL-2B, purpose: medical vision-language}
+    - {repo: huihui-ai/Huihui-Qwen3.5-2B-abliterated, name: Abliterated-2B, purpose: refusal removal}
+    - {repo: empero-ai/Qwen3.8-2B-Distill, name: Distill-2B, purpose: reasoning distillation}
+  gemma:
+    - {repo: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16, name: Bolt-E4B, purpose: general assistant}
+    - {repo: tencent/ContextPilot-E4B, name: ContextPilot-E4B, purpose: context management}
+    - {repo: noman-asif/Gemma-4-E4B-Arabic-It, name: Arabic-E4B, purpose: Arabic}
+    - {repo: huihui-ai/Huihui-gemma-4-E4B-it-abliterated, name: Abliterated-E4B, purpose: refusal removal}
+
+# Our own rank-64 LoRA adapters on Qwen3.5-4B (pipeline stage `train`), evaluated on the full item set.
+adapters:
+  T: {file: A_repair_ctrlT.jsonl, name: LoRA-8k, data: "8k items, 14 tasks"}
+  V32: {file: A_repair_ctrlV32.jsonl, name: LoRA-Varied, data: "32k items, 38 tasks"}
+  K32c: {file: A_repair_ctrlK32c.jsonl, name: LoRA-Clean, data: "32k items, 668 tasks, no benchmark family"}
+  K32x: {file: A_repair_ctrlK32x.jsonl, name: LoRA-Exposed, data: "LoRA-Clean data with 11 benchmark families"}
+  K32h: {file: A_repair_ctrlK32h_soft.jsonl, name: LoRA-Distill, data: "LoRA-Clean items, H2O-Lightning-4B's answer distributions"}
+  H2O: {file: A_repair.jsonl, name: H2O-Lightning-4B, data: "released; reference on the same item set"}
+
+# The shared-offset runs (pipeline stage `uoffset`): file per base and the configurations it holds.
+shared_offset:
+  qwen4b:
+    file: A_uoffset.jsonl
+    kcurve: A_uoffset_kcurve.jsonl
+    mean: mean8
+    kcurve_seed: 0                  # random.Random(seed).sample over `models`, k in kcurve_k, 3 draws each
+    kcurve_k: [1, 2, 4]
+    models: [h2oai/h2o-lightning-4b, vllm-sr/d3-mini, EpochEcho/decision-4b-preview, zackyalgiffari/nexus-decision-4b,
+             torchcast-ai/torchcast-decision-4b, startlux-models/StartLux-Decision-v1.1-4B-Instant,
+             rycerzes/Qwen3.5-4B-Decision, MachinePulseAI/karpo-decision-4B]
+  qwen2b: {file: A_uoffset.jsonl, scaled: A_uoffset_scaled.jsonl, mean: mean6}
+  gemma: {file: A_uoffset.jsonl, mean: mean6}
+
+# Earlier-phase mechanism runs: our rank-1 adapter (arm T) on three bases, 6,551-item audit set, one option order.
+mechanism:
+  qwen4b: {name: Qwen3.5-4B, dir: pilots, lr_tag: lr10, lr: 1.0e-3, offset_lr_tag: lr1, offset_lr: 1.0e-4}
+  nemo: {name: Nemotron-3-Nano-4B, dir: pilots_nemo, lr_tag: lr3, lr: 3.0e-4, offset_lr_tag: lr1, offset_lr: 1.0e-4}
+  lfm: {name: LFM3-VL-2B, dir: pilots_lfm, lr_tag: lr10, lr: 1.0e-3, offset_lr_tag: lr01, offset_lr: 1.0e-5}
+
+# Every analysis setting.
+study:
+  groups:                          # how benchmarks are grouped into the reported averages
+    trained: [WinoGrande, HellaSwag, ANLI]   # our adapters train on their train splits: left out of the DI average
+    single_class: [BRIGHT, ToolRet, ACOS]
+    skewed: [ACOS, Amazon ESCI, BRIGHT, INHOUSE-taxtype, RAGTruth response-level hallucination, ToolRet, iSarcasmEval]   # evaluated in both option orders    # every item has the same gold label in our item set: never averaged
+    jevbench_prefix: JevBench
+    topic: INHOUSE-topic
+    taxtype: INHOUSE-taxtype
+  display:                          # reader-facing names of the evaluated variants (stage-output keys on the left)
+    base: Base
+    full: Release
+    offset: Offset (one mean)
+    offset2: Offset
+    centered: Remainder
+    nonmat: Non-matrix only
+  offset_variant: offset2           # the offset reported everywhere: position-aware, as in the shared-offset runs
+  bootstrap: {n: 1000, seed: 0}     # paired bootstrap over items within benchmark (pairs of option orders kept)
+  split_half: {n: 200, seed: 0}     # random halves per benchmark for the profile correlations
+  share_min_lo: 1.0                 # offset share reported when the release gain's lower bound exceeds this (points)
+  ceiling: {points: 0.08, fraction: 0.5}   # exception: offset gain < fraction * min(release gain, points)
+  min_reliability: 0.2              # profiles less reliable than this are not compared (split-half ratio)
+  overlap_share: 0.2                # a benchmark is high-overlap if this share of its items shares a 13-gram with the corpus
+  examples: {seed: 0, per_kind: 2, max_others: 2}
+  merges:                           # own-model selection (docs/09): DEV / TEST halves by a hash of the item id
+    files: [pilots_qwen2/A_merge.jsonl, pilots_qwen2/A_polish.jsonl, pilots_qwen2/A_final_full.jsonl,
+            pilots/A_merge.jsonl, pilots/A_polish.jsonl, pilots/A_final_full.jsonl]
+    di_includes_trained: true       # the docs/09 DI average covers all 39 benchmarks (no adapter of ours is involved)
+    paper:                          # appendix table "Merging releases": every item of the sample, the paper's 36-benchmark DI
+      - {base: Qwen3.5-4B, file: pilots/A_merge.jsonl, best: h2o, singles: [h2o, d3, torch], averages: [avg2, avg3, avg5],
+         full: h2o, halves: [H+d50_L0-16, H+d50_L16-32]}
+      - {base: Qwen3.5-2B, file: pilots_qwen2/A_merge.jsonl, best: joey, singles: [joey, know, nano], averages: [avg2, avg3, avg5],
+         full: know, halves: [K+j50_L0-12, K+j50_L12-24]}
+  regression_points: 5.0            # a per-benchmark drop of at least this many points counts as a regression
+  direction:                        # residual-stream comparison (stage `shift`, analysis `direction`, run where states are)
+    prompts: 96
+    variant: offset2

@@ -1,0 +1,10 @@
+torch
+transformers
+peft
+vllm
+datasets
+huggingface_hub
+safetensors
+numpy
+pyyaml
+matplotlib

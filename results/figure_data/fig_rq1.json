@@ -1,0 +1,260 @@
+{
+ "a": [
+  {
+   "base": "qwen4b",
+   "name": "H2O-Lightning-4B",
+   "release_gain": 21.22685185185186,
+   "remainder_gain": 20.20833333333334,
+   "offset_gain": 8.865740740740746
+  },
+  {
+   "base": "qwen4b",
+   "name": "StartLux-4B",
+   "release_gain": 22.52314814814813,
+   "remainder_gain": 22.106481481481477,
+   "offset_gain": 10.671296296296306
+  },
+  {
+   "base": "qwen4b",
+   "name": "StartLux-4B-AT",
+   "release_gain": 21.759259259259256,
+   "remainder_gain": 21.412037037037024,
+   "offset_gain": 10.162037037037031
+  },
+  {
+   "base": "qwen4b",
+   "name": "karpo-4B",
+   "release_gain": 19.953703703703706,
+   "remainder_gain": 17.013888888888896,
+   "offset_gain": 5.717592592592579
+  },
+  {
+   "base": "qwen4b",
+   "name": "zils-mini",
+   "release_gain": 13.634259259259252,
+   "remainder_gain": 13.657407407407407,
+   "offset_gain": 7.592592592592585
+  },
+  {
+   "base": "qwen4b",
+   "name": "d3-mini",
+   "release_gain": 13.287037037037042,
+   "remainder_gain": 12.245370370370356,
+   "offset_gain": 7.96296296296296
+  },
+  {
+   "base": "qwen4b",
+   "name": "EpochEcho-4B",
+   "release_gain": 12.89351851851851,
+   "remainder_gain": 11.759259259259247,
+   "offset_gain": 9.027777777777768
+  },
+  {
+   "base": "qwen4b",
+   "name": "torchcast-4B",
+   "release_gain": 11.805555555555557,
+   "remainder_gain": 12.06018518518517,
+   "offset_gain": 8.379629629629637
+  },
+  {
+   "base": "qwen4b",
+   "name": "rycerzes-4B",
+   "release_gain": 11.782407407407403,
+   "remainder_gain": 9.629629629629633,
+   "offset_gain": 10.300925925925942
+  },
+  {
+   "base": "qwen4b",
+   "name": "nexus-4B",
+   "release_gain": 8.125000000000004,
+   "remainder_gain": 6.319444444444445,
+   "offset_gain": 5.740740740740735
+  },
+  {
+   "base": "qwen4b",
+   "name": "akiray1-bbh",
+   "release_gain": 5.625000000000013,
+   "remainder_gain": 4.560185185185183,
+   "offset_gain": 0.8796296296296191
+  },
+  {
+   "base": "qwen4b",
+   "name": "Nullmega-LoRA",
+   "release_gain": 5.439814814814792,
+   "remainder_gain": 2.499999999999991,
+   "offset_gain": 5.185185185185192
+  },
+  {
+   "base": "qwen4b",
+   "name": "Intern-Decision-4B",
+   "release_gain": 4.375000000000007,
+   "remainder_gain": 3.472222222222221,
+   "offset_gain": 1.8287037037037046
+  },
+  {
+   "base": "qwen2b",
+   "name": "joey-1",
+   "release_gain": 24.86111111111111,
+   "remainder_gain": 14.861111111111125,
+   "offset_gain": -10.486111111111118
+  },
+  {
+   "base": "qwen2b",
+   "name": "StartLux-2B",
+   "release_gain": 24.25925925925926,
+   "remainder_gain": 23.77314814814816,
+   "offset_gain": 8.148148148148149
+  },
+  {
+   "base": "qwen2b",
+   "name": "karpo-2B",
+   "release_gain": 21.712962962962955,
+   "remainder_gain": 16.620370370370374,
+   "offset_gain": -2.2916666666666696
+  },
+  {
+   "base": "qwen2b",
+   "name": "KnowLine-2B",
+   "release_gain": 21.365740740740748,
+   "remainder_gain": 18.44907407407409,
+   "offset_gain": 8.680555555555546
+  },
+  {
+   "base": "qwen2b",
+   "name": "d3-nano",
+   "release_gain": 14.050925925925927,
+   "remainder_gain": 13.587962962962974,
+   "offset_gain": 7.314814814814818
+  },
+  {
+   "base": "qwen2b",
+   "name": "fort-1-2B",
+   "release_gain": 9.259259259259267,
+   "remainder_gain": 10.416666666666675,
+   "offset_gain": 6.365740740740733
+  },
+  {
+   "base": "qwen2b",
+   "name": "Jeff-2B",
+   "release_gain": 7.824074074074073,
+   "remainder_gain": 8.958333333333323,
+   "offset_gain": 6.481481481481477
+  },
+  {
+   "base": "qwen2b",
+   "name": "unee-2B",
+   "release_gain": 7.222222222222219,
+   "remainder_gain": 6.435185185185189,
+   "offset_gain": 5.833333333333346
+  },
+  {
+   "base": "qwen2b",
+   "name": "JevK5-2B",
+   "release_gain": 3.518518518518532,
+   "remainder_gain": 1.874999999999999,
+   "offset_gain": 2.384259259259258
+  },
+  {
+   "base": "qwen2b",
+   "name": "classone-2B",
+   "release_gain": 3.194444444444444,
+   "remainder_gain": 0.2777777777777768,
+   "offset_gain": 3.1712962962963
+  },
+  {
+   "base": "gemma",
+   "name": "H2O-Lightning-E4B",
+   "release_gain": 16.527777777777786,
+   "remainder_gain": 16.22685185185184,
+   "offset_gain": 7.453703703703695
+  },
+  {
+   "base": "gemma",
+   "name": "Smaug-Decisions",
+   "release_gain": 14.282407407407405,
+   "remainder_gain": 13.703703703703706,
+   "offset_gain": 7.847222222222216
+  },
+  {
+   "base": "gemma",
+   "name": "nischay-1",
+   "release_gain": 11.435185185185182,
+   "remainder_gain": 6.527777777777777,
+   "offset_gain": 7.870370370370372
+  },
+  {
+   "base": "gemma",
+   "name": "linne-sprout",
+   "release_gain": 9.37500000000001,
+   "remainder_gain": 9.791666666666677,
+   "offset_gain": 6.967592592592586
+  },
+  {
+   "base": "gemma",
+   "name": "cue-reflex",
+   "release_gain": 9.027777777777779,
+   "remainder_gain": 7.638888888888895,
+   "offset_gain": 7.731481481481472
+  },
+  {
+   "base": "gemma",
+   "name": "basal-omni",
+   "release_gain": 8.449074074074082,
+   "remainder_gain": 5.532407407407414,
+   "offset_gain": 4.513888888888895
+  },
+  {
+   "base": "gemma",
+   "name": "nirnaya-flash",
+   "release_gain": 4.374999999999996,
+   "remainder_gain": 4.722222222222228,
+   "offset_gain": 3.2638888888888884
+  },
+  {
+   "base": "gemma",
+   "name": "jez-large",
+   "release_gain": 2.199074074074081,
+   "remainder_gain": 1.7129629629629606,
+   "offset_gain": 2.592592592592602
+  }
+ ],
+ "b": {
+  "qwen4b": {
+   "H2O-Lightning-4B": 86.21700879765396,
+   "StartLux-4B": 88.25065274151436,
+   "StartLux-4B-AT": 88.25136612021858,
+   "karpo-4B": 81.20805369127517,
+   "zils-mini": 80.87774294670847,
+   "d3-mini": 77.20364741641338,
+   "EpochEcho-4B": 78.96174863387978,
+   "torchcast-4B": 82.98507462686567,
+   "rycerzes-4B": 84.06593406593407,
+   "nexus-4B": 78.70722433460077,
+   "akiray1-bbh": 83.33333333333333,
+   "Nullmega-LoRA": 51.724137931034484,
+   "Intern-Decision-4B": 73.91304347826087
+  },
+  "qwen2b": {
+   "joey-1": 83.4841628959276,
+   "StartLux-2B": 83.96436525612472,
+   "karpo-2B": 81.5668202764977,
+   "KnowLine-2B": 78.58942065491183,
+   "d3-nano": 75.06053268765133,
+   "fort-1-2B": 87.0712401055409,
+   "Jeff-2B": 77.38693467336684,
+   "unee-2B": 78.88040712468194,
+   "JevK5-2B": 63.73056994818653,
+   "classone-2B": 42.21311475409836
+  },
+  "gemma": {
+   "H2O-Lightning-E4B": 82.9113924050633,
+   "Smaug-Decisions": 80.23598820058997,
+   "nischay-1": 58.38709677419355,
+   "linne-sprout": 89.3103448275862,
+   "cue-reflex": 83.64779874213836,
+   "basal-omni": 82.5,
+   "nirnaya-flash": 73.14487632508833,
+   "jez-large": 69.03225806451613
+  }
+ }
+}

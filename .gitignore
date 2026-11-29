@@ -1,0 +1,27 @@
+# Comments go on their own line ("cache/  # note" would not match cache/).
+# Stage outputs: expensive to rebuild (GPU); the per-item JSONL are the record of every number. Decide what ships.
+runs/
+# Figure previews (the PDFs go to paper/figures/).
+results/previews/
+# Frozen earlier code, queues and outputs.
+legacy/
+# The paper is its own git repository.
+paper/
+# Lean build products
+formal/.lake/
+.env
+.env_backup/
+.pylib/
+__pycache__/
+# Private two-task evaluation set: evaluation only, never released.
+data/in-house/
+# Dated internal research reports and write-up notes (the project page lives in docs/).
+docs/notes/
+# Own-model merge folders (tokenizers and cards; the models are on the Hub).
+release/decision-merge-*/
+texput.log
+# GIF/video sources and frames (made locally, not versioned)
+video/
+
+# Other
+release/

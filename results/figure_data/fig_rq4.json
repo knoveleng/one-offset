@@ -1,0 +1,282 @@
+{
+ "a": [
+  {
+   "name": "StartLux-2B",
+   "base": "qwen2b",
+   "release_gain": 24.25925925925926,
+   "offset_gain": 8.148148148148149
+  },
+  {
+   "name": "StartLux-4B",
+   "base": "qwen4b",
+   "release_gain": 22.52314814814813,
+   "offset_gain": 10.671296296296306
+  },
+  {
+   "name": "StartLux-4B-AT",
+   "base": "qwen4b",
+   "release_gain": 21.759259259259256,
+   "offset_gain": 10.162037037037031
+  },
+  {
+   "name": "KnowLine-2B",
+   "base": "qwen2b",
+   "release_gain": 21.365740740740748,
+   "offset_gain": 8.680555555555546
+  },
+  {
+   "name": "H2O-Lightning-4B",
+   "base": "qwen4b",
+   "release_gain": 21.22685185185186,
+   "offset_gain": 8.865740740740746
+  },
+  {
+   "name": "karpo-4B",
+   "base": "qwen4b",
+   "release_gain": 19.953703703703706,
+   "offset_gain": 5.717592592592579
+  },
+  {
+   "name": "H2O-Lightning-E4B",
+   "base": "gemma",
+   "release_gain": 16.527777777777786,
+   "offset_gain": 7.453703703703695
+  },
+  {
+   "name": "Smaug-Decisions",
+   "base": "gemma",
+   "release_gain": 14.282407407407405,
+   "offset_gain": 7.847222222222216
+  },
+  {
+   "name": "d3-nano",
+   "base": "qwen2b",
+   "release_gain": 14.050925925925927,
+   "offset_gain": 7.314814814814818
+  },
+  {
+   "name": "zils-mini",
+   "base": "qwen4b",
+   "release_gain": 13.634259259259252,
+   "offset_gain": 7.592592592592585
+  },
+  {
+   "name": "d3-mini",
+   "base": "qwen4b",
+   "release_gain": 13.287037037037042,
+   "offset_gain": 7.96296296296296
+  },
+  {
+   "name": "EpochEcho-4B",
+   "base": "qwen4b",
+   "release_gain": 12.89351851851851,
+   "offset_gain": 9.027777777777768
+  },
+  {
+   "name": "torchcast-4B",
+   "base": "qwen4b",
+   "release_gain": 11.805555555555557,
+   "offset_gain": 8.379629629629637
+  },
+  {
+   "name": "rycerzes-4B",
+   "base": "qwen4b",
+   "release_gain": 11.782407407407403,
+   "offset_gain": 10.300925925925942
+  },
+  {
+   "name": "nischay-1",
+   "base": "gemma",
+   "release_gain": 11.435185185185182,
+   "offset_gain": 7.870370370370372
+  },
+  {
+   "name": "linne-sprout",
+   "base": "gemma",
+   "release_gain": 9.37500000000001,
+   "offset_gain": 6.967592592592586
+  },
+  {
+   "name": "fort-1-2B",
+   "base": "qwen2b",
+   "release_gain": 9.259259259259267,
+   "offset_gain": 6.365740740740733
+  },
+  {
+   "name": "cue-reflex",
+   "base": "gemma",
+   "release_gain": 9.027777777777779,
+   "offset_gain": 7.731481481481472
+  },
+  {
+   "name": "basal-omni",
+   "base": "gemma",
+   "release_gain": 8.449074074074082,
+   "offset_gain": 4.513888888888895
+  },
+  {
+   "name": "nexus-4B",
+   "base": "qwen4b",
+   "release_gain": 8.125000000000004,
+   "offset_gain": 5.740740740740735
+  },
+  {
+   "name": "Jeff-2B",
+   "base": "qwen2b",
+   "release_gain": 7.824074074074073,
+   "offset_gain": 6.481481481481477
+  },
+  {
+   "name": "unee-2B",
+   "base": "qwen2b",
+   "release_gain": 7.222222222222219,
+   "offset_gain": 5.833333333333346
+  },
+  {
+   "name": "Nullmega-LoRA",
+   "base": "qwen4b",
+   "release_gain": 5.439814814814792,
+   "offset_gain": 5.185185185185192
+  },
+  {
+   "name": "nirnaya-flash",
+   "base": "gemma",
+   "release_gain": 4.374999999999996,
+   "offset_gain": 3.2638888888888884
+  },
+  {
+   "name": "JevK5-2B",
+   "base": "qwen2b",
+   "release_gain": 3.518518518518532,
+   "offset_gain": 2.384259259259258
+  },
+  {
+   "name": "classone-2B",
+   "base": "qwen2b",
+   "release_gain": 3.194444444444444,
+   "offset_gain": 3.1712962962963
+  },
+  {
+   "name": "jez-large",
+   "base": "gemma",
+   "release_gain": 2.199074074074081,
+   "offset_gain": 2.592592592592602
+  }
+ ],
+ "b": {
+  "bench": [
+   "ARC-Challenge",
+   "ARC-Easy",
+   "Amazon ESCI",
+   "BANKING77",
+   "BBH fixed-option tasks",
+   "BFCL",
+   "BPoMP",
+   "CLINC150+OOS",
+   "CLadder",
+   "CRUXEval",
+   "ChessBench",
+   "ContractNLI",
+   "FinEntity",
+   "GPQA Diamond",
+   "GSM8K",
+   "HLE",
+   "Habermas Machine",
+   "HoVer claim verification",
+   "Home appliance simulator",
+   "Humicroedit",
+   "MMLU",
+   "MMLU-Pro",
+   "MuSR",
+   "NLI4CT",
+   "New Yorker caption matching",
+   "POP909-CL",
+   "PhishNChips phishing decisions",
+   "RAGTruth response-level hallucination",
+   "RouterBench",
+   "SATA-Bench",
+   "SGD/SGD-X",
+   "SimpleBench",
+   "VAST",
+   "When2Call MCQ",
+   "cfcolor",
+   "iSarcasmEval"
+  ],
+  "h2o_extra": [
+   1.6666666666666607,
+   3.3333333333333326,
+   11.66666666666667,
+   21.666666666666668,
+   15.000000000000002,
+   -1.6666666666666718,
+   18.333333333333336,
+   6.666666666666665,
+   13.333333333333341,
+   6.666666666666665,
+   6.666666666666668,
+   11.66666666666667,
+   6.666666666666665,
+   11.66666666666667,
+   16.666666666666668,
+   10.0,
+   33.33333333333333,
+   29.999999999999993,
+   9.999999999999998,
+   8.333333333333325,
+   -6.666666666666665,
+   5.000000000000004,
+   21.666666666666668,
+   0.0,
+   11.66666666666667,
+   79.16666666666666,
+   16.666666666666664,
+   19.166666666666675,
+   -1.6666666666666663,
+   1.6666666666666718,
+   0.0,
+   -10.0,
+   26.66666666666666,
+   20.000000000000007,
+   16.666666666666664,
+   3.3333333333333326
+  ],
+  "distill_minus_clean": [
+   0.0,
+   0.8333333333333304,
+   12.083333333333323,
+   7.499999999999996,
+   1.6666666666666718,
+   -1.680672268907557,
+   9.999999999999998,
+   4.999999999999993,
+   4.999999999999993,
+   0.8333333333333359,
+   -0.8333333333333331,
+   2.2471910112359605,
+   -4.1666666666666625,
+   -2.500000000000002,
+   -0.8333333333333304,
+   0.0,
+   0.8333333333333359,
+   -4.166666666666674,
+   -2.272727272727282,
+   2.500000000000002,
+   0.8333333333333304,
+   4.999999999999999,
+   -0.8333333333333304,
+   0.0,
+   4.999999999999993,
+   0.0,
+   0.8333333333333304,
+   0.0,
+   -2.0202020202020208,
+   9.243697478991598,
+   29.166666666666668,
+   20.0,
+   -14.16666666666666,
+   -2.5423728813559365,
+   -9.166666666666668,
+   7.500000000000007
+  ]
+ }
+}

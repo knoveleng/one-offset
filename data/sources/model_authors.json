@@ -1,0 +1,29 @@
+{
+ "_note": "author of each model repository without a paper, as stated on its Hugging Face model card (read 2026-11-25); a repository not listed is credited to its Hub account name",
+ "authors": {
+  "h2oai/h2o-lightning-4b": "{H2O.ai}",
+  "h2oai/h2o-lightning-e4b": "{H2O.ai}",
+  "MachinePulseAI/karpo-decision-4B": "{MachinePulse Pte. Ltd.}",
+  "MachinePulseAI/karpo-decision-2B": "{MachinePulse Pte. Ltd.}",
+  "vllm-sr/d3-mini": "{vLLM Semantic Router Team}",
+  "vllm-sr/d3-nano": "{vLLM Semantic Router Team}",
+  "torchcast-ai/torchcast-decision-4b": "{Torchcast AI}",
+  "baselabs/joey-1": "{Base Labs (Baseten)}",
+  "PelaAI/KnowLine-2B-Gen1": "{PelaAI}",
+  "teximal/fort-1-2b": "{Teximal}",
+  "uneeverse/unee-2b": "Mumthas, Muneef",
+  "devops-thiago/classone-qwen3.5-2b": "Gonzaga, Thiago",
+  "devops-thiago/classone-gemma4-e4b": "Gonzaga, Thiago",
+  "abacusai/Smaug-Decisions": "{Abacus.AI}",
+  "oidlabs/cue-reflex-4B": "{OidLabs Team}",
+  "Remek/basal-omni-1.0-mini": "Kinas, Remigiusz",
+  "Worthify/Decision-1-E4B": "{Worthify}",
+  "avrik-ai/Avrik-Lite-4B": "{Avrik AI}",
+  "chaoliangUNSW/Jev-Style-2B-Decision-v3": "Yan, Chaoliang",
+  "chaoliangUNSW/Jev-Style-2B-Decision-v4": "Yan, Chaoliang",
+  "chaoliangUNSW/Jev-Style-2B-Decision-v4.2": "Yan, Chaoliang",
+  "AlioLeuchtmann/qwen-3.5-sql-27B-Distill-2B": "Leuchtmann, Alio",
+  "noman-asif/Gemma-4-E4B-Arabic-It": "Asif, Noman",
+  "OpenMed/Qwen3.5-2B-MedVL": "{OpenMed}"
+ }
+}

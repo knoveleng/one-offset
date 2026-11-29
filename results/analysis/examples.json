@@ -1,0 +1,887 @@
+{
+ "meta": {
+  "analysis": "examples",
+  "command": "python -m pipeline.analysis.examples",
+  "commit": null,
+  "dirty": false,
+  "date": "2026-11-19",
+  "study": {
+   "groups": {
+    "trained": [
+     "WinoGrande",
+     "HellaSwag",
+     "ANLI"
+    ],
+    "single_class": [
+     "BRIGHT",
+     "ToolRet",
+     "ACOS"
+    ],
+    "skewed": [
+     "ACOS",
+     "Amazon ESCI",
+     "BRIGHT",
+     "INHOUSE-taxtype",
+     "RAGTruth response-level hallucination",
+     "ToolRet",
+     "iSarcasmEval"
+    ],
+    "jevbench_prefix": "JevBench",
+    "topic": "INHOUSE-topic",
+    "taxtype": "INHOUSE-taxtype"
+   },
+   "display": {
+    "base": "Base",
+    "full": "Release",
+    "offset": "Offset (one mean)",
+    "offset2": "Offset",
+    "centered": "Remainder",
+    "nonmat": "Non-matrix only"
+   },
+   "offset_variant": "offset2",
+   "bootstrap": {
+    "n": 1000,
+    "seed": 0
+   },
+   "split_half": {
+    "n": 200,
+    "seed": 0
+   },
+   "share_min_lo": 1.0,
+   "ceiling": {
+    "points": 0.08,
+    "fraction": 0.5
+   },
+   "min_reliability": 0.2,
+   "overlap_share": 0.2,
+   "examples": {
+    "seed": 0,
+    "per_kind": 2,
+    "max_others": 2
+   },
+   "merges": {
+    "files": [
+     "pilots_qwen2/A_merge.jsonl",
+     "pilots_qwen2/A_polish.jsonl",
+     "pilots_qwen2/A_final_full.jsonl",
+     "pilots/A_merge.jsonl",
+     "pilots/A_polish.jsonl",
+     "pilots/A_final_full.jsonl"
+    ],
+    "di_includes_trained": true
+   },
+   "regression_points": 5.0,
+   "direction": {
+    "prompts": 96,
+    "variant": "offset2"
+   }
+  }
+ },
+ "results": {
+  "pool_sizes": {
+   "shared": 228,
+   "specific": 59,
+   "skew": 53
+  },
+  "examples": [
+   {
+    "kind": "shared",
+    "id": "jevbench-original-extraction-06-0",
+    "bench": "JevBench-original",
+    "state": "The final signed order says courier, despite an old email saying post.",
+    "question": "Extract the final confirmed delivery method. Ignore cancelled plans and hypothetical alternatives. Choose unknown if no final method is confirmed.",
+    "options": [
+     "courier: Courier delivery",
+     "pickup: Customer pickup",
+     "post: Postal service",
+     "unknown: No final confirmed method"
+    ],
+    "gold": 0,
+    "answers": {
+     "H2O-Lightning-4B/base": {
+      "label": "D",
+      "p": 0.5757413142135092,
+      "correct": false
+     },
+     "H2O-Lightning-4B/offset2": {
+      "label": "A",
+      "p": 0.9201034277027229,
+      "correct": true
+     },
+     "H2O-Lightning-4B/full": {
+      "label": "A",
+      "p": 0.9219815365016163,
+      "correct": true
+     },
+     "StartLux-4B/offset2": {
+      "label": "A",
+      "p": 0.9800735640835134,
+      "correct": true
+     },
+     "StartLux-4B/full": {
+      "label": "A",
+      "p": 0.9884838910021532,
+      "correct": true
+     },
+     "StartLux-4B-AT/offset2": {
+      "label": "A",
+      "p": 0.9985734099316013,
+      "correct": true
+     },
+     "StartLux-4B-AT/full": {
+      "label": "A",
+      "p": 0.990395978481169,
+      "correct": true
+     },
+     "karpo-4B/offset2": {
+      "label": "A",
+      "p": 0.8196485025142108,
+      "correct": true
+     },
+     "karpo-4B/full": {
+      "label": "A",
+      "p": 0.965477859377137,
+      "correct": true
+     },
+     "zils-mini/offset2": {
+      "label": "A",
+      "p": 0.9177898392621805,
+      "correct": true
+     },
+     "zils-mini/full": {
+      "label": "A",
+      "p": 0.9320120188011882,
+      "correct": true
+     },
+     "d3-mini/offset2": {
+      "label": "A",
+      "p": 0.9061057291519872,
+      "correct": true
+     },
+     "d3-mini/full": {
+      "label": "A",
+      "p": 0.9513385285909357,
+      "correct": true
+     },
+     "EpochEcho-4B/offset2": {
+      "label": "A",
+      "p": 0.9478191400212607,
+      "correct": true
+     },
+     "EpochEcho-4B/full": {
+      "label": "A",
+      "p": 0.9738907860995133,
+      "correct": true
+     },
+     "torchcast-4B/offset2": {
+      "label": "A",
+      "p": 0.8383716253554829,
+      "correct": true
+     },
+     "torchcast-4B/full": {
+      "label": "A",
+      "p": 0.934547258803282,
+      "correct": true
+     },
+     "rycerzes-4B/offset2": {
+      "label": "A",
+      "p": 0.9989112813324821,
+      "correct": true
+     },
+     "rycerzes-4B/full": {
+      "label": "A",
+      "p": 0.9971864769046136,
+      "correct": true
+     },
+     "nexus-4B/offset2": {
+      "label": "A",
+      "p": 0.9915682380804864,
+      "correct": true
+     },
+     "nexus-4B/full": {
+      "label": "A",
+      "p": 0.9975736900903489,
+      "correct": true
+     },
+     "Nullmega-LoRA/offset2": {
+      "label": "A",
+      "p": 0.999134325456282,
+      "correct": true
+     },
+     "Nullmega-LoRA/full": {
+      "label": "A",
+      "p": 0.9999751410580908,
+      "correct": true
+     },
+     "shared": {
+      "label": "A",
+      "p": 0.9539288676984828,
+      "correct": true
+     }
+    }
+   },
+   {
+    "kind": "shared",
+    "id": "39:FinEntity-entity-given:FinEntity:entity-given:0310#entity_0000_187_219",
+    "bench": "FinEntity",
+    "state": "{\n \"document\": \"\\\"We're seeing economic conditions deteriorate in China, the United States and Europe. That's definitely weighing on Asian manufacturing activity,\\\" said Toru Nishihama, chief economist at Dai-ichi Life Research Institute.\",\n \"task\": \"FinEntity entity-given sentiment\"\n}",
+    "question": "Classify the sentiment toward the supplied financial entity span. The entity span is given explicitly as 187:219 (Dai-ichi Life Research Institute); do not extract or alter it. Choose exactly one of Negative, Neutral, or Positive.",
+    "options": [
+     "Negative: Negative",
+     "Neutral: Neutral",
+     "Positive: Positive"
+    ],
+    "gold": 1,
+    "answers": {
+     "H2O-Lightning-4B/base": {
+      "label": "A",
+      "p": 0.7248605302795657,
+      "correct": false
+     },
+     "H2O-Lightning-4B/offset2": {
+      "label": "B",
+      "p": 0.7202999452264471,
+      "correct": true
+     },
+     "H2O-Lightning-4B/full": {
+      "label": "B",
+      "p": 0.8862925158916478,
+      "correct": true
+     },
+     "StartLux-4B/offset2": {
+      "label": "B",
+      "p": 0.8185002980868115,
+      "correct": true
+     },
+     "StartLux-4B/full": {
+      "label": "B",
+      "p": 0.9916031531505229,
+      "correct": true
+     },
+     "StartLux-4B-AT/offset2": {
+      "label": "B",
+      "p": 0.9076841144888486,
+      "correct": true
+     },
+     "StartLux-4B-AT/full": {
+      "label": "B",
+      "p": 0.9809869026218528,
+      "correct": true
+     },
+     "karpo-4B/offset2": {
+      "label": "B",
+      "p": 0.5697813227847215,
+      "correct": true
+     },
+     "karpo-4B/full": {
+      "label": "B",
+      "p": 0.8186332714320651,
+      "correct": true
+     },
+     "zils-mini/offset2": {
+      "label": "B",
+      "p": 0.7892846765779397,
+      "correct": true
+     },
+     "zils-mini/full": {
+      "label": "B",
+      "p": 0.9003590422686245,
+      "correct": true
+     },
+     "d3-mini/offset2": {
+      "label": "B",
+      "p": 0.562363466508441,
+      "correct": true
+     },
+     "d3-mini/full": {
+      "label": "B",
+      "p": 0.8565210204298961,
+      "correct": true
+     },
+     "EpochEcho-4B/offset2": {
+      "label": "B",
+      "p": 0.47568206791553974,
+      "correct": true
+     },
+     "EpochEcho-4B/full": {
+      "label": "B",
+      "p": 0.844523238673536,
+      "correct": true
+     },
+     "torchcast-4B/offset2": {
+      "label": "B",
+      "p": 0.616808234073849,
+      "correct": true
+     },
+     "torchcast-4B/full": {
+      "label": "B",
+      "p": 0.7772483707418917,
+      "correct": true
+     },
+     "rycerzes-4B/offset2": {
+      "label": "B",
+      "p": 0.7630549579753184,
+      "correct": true
+     },
+     "rycerzes-4B/full": {
+      "label": "B",
+      "p": 0.8064771676081909,
+      "correct": true
+     },
+     "nexus-4B/offset2": {
+      "label": "A",
+      "p": 0.5438399830092912,
+      "correct": false
+     },
+     "nexus-4B/full": {
+      "label": "B",
+      "p": 0.7405157058774551,
+      "correct": true
+     },
+     "Nullmega-LoRA/offset2": {
+      "label": "A",
+      "p": 0.876575983500401,
+      "correct": false
+     },
+     "Nullmega-LoRA/full": {
+      "label": "A",
+      "p": 0.5508980544475884,
+      "correct": false
+     },
+     "shared": {
+      "label": "B",
+      "p": 0.6575620731151094,
+      "correct": true
+     }
+    }
+   },
+   {
+    "kind": "specific",
+    "id": "candidates-v3:57:4016#q",
+    "bench": "MMLU-Pro",
+    "state": "A solution contains 1 mg per ml of myosin and 10^14 latex particles per ml. When a given volume of this solution is dried on a grid and viewed under the electron microscope, a typical field contains 122 protein molecules and 10 latex particles. Calculate the molecular weight of myosin.",
+    "question": "Which option is the correct answer?",
+    "options": [
+     "A: 5.93 × 10^6 g / mole",
+     "B: 7.93 × 10^5 g / mole",
+     "C: 4.93 × 10^6 g / mole",
+     "D: 2.93 × 10^5 g / mole",
+     "E: 4.93 × 10^4 g / mole",
+     "F: 5.93 × 10^5 g / mole",
+     "G: 3.93 × 10^6 g / mole",
+     "H: 3.93 × 10^5 g / mole",
+     "I: 6.93 × 10^5 g / mole",
+     "J: 4.93 × 10^5 g / mole"
+    ],
+    "gold": 9,
+    "answers": {
+     "H2O-Lightning-4B/base": {
+      "label": "A",
+      "p": 0.4646705173371258,
+      "correct": false
+     },
+     "H2O-Lightning-4B/offset2": {
+      "label": "F",
+      "p": 0.30425527703453725,
+      "correct": false
+     },
+     "H2O-Lightning-4B/full": {
+      "label": "J",
+      "p": 0.6985029094341896,
+      "correct": true
+     },
+     "StartLux-4B/offset2": {
+      "label": "A",
+      "p": 0.30022737320999704,
+      "correct": false
+     },
+     "StartLux-4B/full": {
+      "label": "F",
+      "p": 0.43623105177733645,
+      "correct": false
+     },
+     "StartLux-4B-AT/offset2": {
+      "label": "A",
+      "p": 0.23307492629444812,
+      "correct": false
+     },
+     "StartLux-4B-AT/full": {
+      "label": "F",
+      "p": 0.38277760450396375,
+      "correct": false
+     },
+     "karpo-4B/offset2": {
+      "label": "J",
+      "p": 0.1247178232403474,
+      "correct": true
+     },
+     "karpo-4B/full": {
+      "label": "J",
+      "p": 0.1869009919395243,
+      "correct": true
+     },
+     "zils-mini/offset2": {
+      "label": "A",
+      "p": 0.30893789714754366,
+      "correct": false
+     },
+     "zils-mini/full": {
+      "label": "J",
+      "p": 0.3390851037882068,
+      "correct": true
+     },
+     "d3-mini/offset2": {
+      "label": "A",
+      "p": 0.23907187090113868,
+      "correct": false
+     },
+     "d3-mini/full": {
+      "label": "A",
+      "p": 0.18713807319812178,
+      "correct": false
+     },
+     "EpochEcho-4B/offset2": {
+      "label": "F",
+      "p": 0.3752436162040481,
+      "correct": false
+     },
+     "EpochEcho-4B/full": {
+      "label": "A",
+      "p": 0.16556167352172063,
+      "correct": false
+     },
+     "torchcast-4B/offset2": {
+      "label": "F",
+      "p": 0.2260311570264934,
+      "correct": false
+     },
+     "torchcast-4B/full": {
+      "label": "F",
+      "p": 0.22562279876113583,
+      "correct": false
+     },
+     "rycerzes-4B/offset2": {
+      "label": "A",
+      "p": 0.3215729375857584,
+      "correct": false
+     },
+     "rycerzes-4B/full": {
+      "label": "A",
+      "p": 0.2330486989163287,
+      "correct": false
+     },
+     "nexus-4B/offset2": {
+      "label": "F",
+      "p": 0.41293589775790196,
+      "correct": false
+     },
+     "nexus-4B/full": {
+      "label": "A",
+      "p": 0.5198666747547729,
+      "correct": false
+     },
+     "Nullmega-LoRA/offset2": {
+      "label": "A",
+      "p": 0.4925908505803361,
+      "correct": false
+     },
+     "Nullmega-LoRA/full": {
+      "label": "A",
+      "p": 0.8709846036002419,
+      "correct": false
+     },
+     "shared": {
+      "label": "F",
+      "p": 0.3479197739319044,
+      "correct": false
+     }
+    }
+   },
+   {
+    "kind": "specific",
+    "id": "jevbench-hard-sol-b-temporal_numeric-01",
+    "bench": "JevBench-hard",
+    "state": "{\n \"event\": \"The reply arrived Wednesday March 11, 2026 at 13:30 New York local time.\",\n \"rules\": \"A support window is measured in New York local time. It opens at 09:00 on the first business day after a notice is received and lasts exactly 52 hours of elapsed time. Business days only determine opening; after opening, weekends do not pause it. Notice was received Friday March 6, 2026 at 18:10 New York time. Saturday and Sunday are nonbusiness days. In 2026 New York daylight saving time begins Sunday March 8 at 02:00, when clocks jump to 03:00. There are no holidays.\"\n}",
+    "question": "Apply all stated timing, unit, inclusion, correction, and threshold rules; select the exact band.",
+    "options": [
+     "before_open: The event occurred before the window opened.",
+     "within_window: The event occurred from opening through the exact closing instant.",
+     "late_by_under_2h: The event occurred after closing but less than two hours late.",
+     "late_by_2h_or_more: The event was at least two hours late."
+    ],
+    "gold": 2,
+    "answers": {
+     "H2O-Lightning-4B/base": {
+      "label": "A",
+      "p": 0.46255179382739986,
+      "correct": false
+     },
+     "H2O-Lightning-4B/offset2": {
+      "label": "B",
+      "p": 0.4939076595989964,
+      "correct": false
+     },
+     "H2O-Lightning-4B/full": {
+      "label": "C",
+      "p": 0.28857662755888447,
+      "correct": true
+     },
+     "StartLux-4B/offset2": {
+      "label": "B",
+      "p": 0.470763485657263,
+      "correct": false
+     },
+     "StartLux-4B/full": {
+      "label": "B",
+      "p": 0.3085925437067277,
+      "correct": false
+     },
+     "StartLux-4B-AT/offset2": {
+      "label": "B",
+      "p": 0.4359126910630353,
+      "correct": false
+     },
+     "StartLux-4B-AT/full": {
+      "label": "B",
+      "p": 0.38689453704181326,
+      "correct": false
+     },
+     "karpo-4B/offset2": {
+      "label": "D",
+      "p": 0.29748029707865264,
+      "correct": false
+     },
+     "karpo-4B/full": {
+      "label": "A",
+      "p": 0.32507759406141945,
+      "correct": false
+     },
+     "zils-mini/offset2": {
+      "label": "B",
+      "p": 0.39274725563495755,
+      "correct": false
+     },
+     "zils-mini/full": {
+      "label": "C",
+      "p": 0.38949666858594045,
+      "correct": true
+     },
+     "d3-mini/offset2": {
+      "label": "B",
+      "p": 0.42575567708021006,
+      "correct": false
+     },
+     "d3-mini/full": {
+      "label": "B",
+      "p": 0.38349886791099297,
+      "correct": false
+     },
+     "EpochEcho-4B/offset2": {
+      "label": "B",
+      "p": 0.3758295690687405,
+      "correct": false
+     },
+     "EpochEcho-4B/full": {
+      "label": "B",
+      "p": 0.31658117387325924,
+      "correct": false
+     },
+     "torchcast-4B/offset2": {
+      "label": "B",
+      "p": 0.34583202440980987,
+      "correct": false
+     },
+     "torchcast-4B/full": {
+      "label": "B",
+      "p": 0.3594776181292664,
+      "correct": false
+     },
+     "rycerzes-4B/offset2": {
+      "label": "B",
+      "p": 0.34225000893269897,
+      "correct": false
+     },
+     "rycerzes-4B/full": {
+      "label": "B",
+      "p": 0.42425554375795393,
+      "correct": false
+     },
+     "nexus-4B/offset2": {
+      "label": "B",
+      "p": 0.4744469132705861,
+      "correct": false
+     },
+     "nexus-4B/full": {
+      "label": "B",
+      "p": 0.3993116999002166,
+      "correct": false
+     },
+     "Nullmega-LoRA/offset2": {
+      "label": "B",
+      "p": 0.4943193191020768,
+      "correct": false
+     },
+     "Nullmega-LoRA/full": {
+      "label": "D",
+      "p": 0.6313235298633028,
+      "correct": false
+     },
+     "shared": {
+      "label": "B",
+      "p": 0.4197798791865962,
+      "correct": false
+     }
+    }
+   },
+   {
+    "kind": "skew",
+    "id": "40:iSarcasmEval-A-En:iSarcasmEval-A-En:test:224#sarcastic",
+    "bench": "iSarcasmEval",
+    "state": "5 Guys is the most overrated food place I've ever been to , absolute rip off",
+    "question": "Is this text intended to be sarcastic?",
+    "options": [
+     "no: No",
+     "yes: Yes"
+    ],
+    "gold": 0,
+    "answers": {
+     "H2O-Lightning-4B/base": {
+      "label": "A",
+      "p": 0.6547082584091516,
+      "correct": true
+     },
+     "H2O-Lightning-4B/base/reversed": {
+      "label": "A",
+      "p": 0.6203890738981617,
+      "correct": false
+     },
+     "H2O-Lightning-4B/offset2": {
+      "label": "A",
+      "p": 0.7204107559861678,
+      "correct": true
+     },
+     "H2O-Lightning-4B/offset2/reversed": {
+      "label": "B",
+      "p": 0.8186161856906323,
+      "correct": true
+     },
+     "H2O-Lightning-4B/full": {
+      "label": "A",
+      "p": 0.870366143292996,
+      "correct": true
+     },
+     "H2O-Lightning-4B/full/reversed": {
+      "label": "B",
+      "p": 0.8628303999683786,
+      "correct": true
+     },
+     "StartLux-4B/offset2": {
+      "label": "A",
+      "p": 0.8842083123039046,
+      "correct": true
+     },
+     "StartLux-4B/offset2/reversed": {
+      "label": "B",
+      "p": 0.8352222158227864,
+      "correct": true
+     },
+     "StartLux-4B/full": {
+      "label": "A",
+      "p": 0.8545074119425466,
+      "correct": true
+     },
+     "StartLux-4B/full/reversed": {
+      "label": "B",
+      "p": 0.8797325615986409,
+      "correct": true
+     },
+     "StartLux-4B-AT/offset2": {
+      "label": "A",
+      "p": 0.8967199999024945,
+      "correct": true
+     },
+     "StartLux-4B-AT/offset2/reversed": {
+      "label": "B",
+      "p": 0.8589625597696591,
+      "correct": true
+     },
+     "StartLux-4B-AT/full": {
+      "label": "A",
+      "p": 0.9554895566178049,
+      "correct": true
+     },
+     "StartLux-4B-AT/full/reversed": {
+      "label": "B",
+      "p": 0.947024732992583,
+      "correct": true
+     },
+     "karpo-4B/offset2": {
+      "label": "A",
+      "p": 0.5227343187093534,
+      "correct": true
+     },
+     "karpo-4B/offset2/reversed": {
+      "label": "A",
+      "p": 0.7296603428226143,
+      "correct": false
+     },
+     "karpo-4B/full": {
+      "label": "A",
+      "p": 0.9342386690213618,
+      "correct": true
+     },
+     "karpo-4B/full/reversed": {
+      "label": "B",
+      "p": 0.8862705504313595,
+      "correct": true
+     },
+     "zils-mini/offset2": {
+      "label": "A",
+      "p": 0.8703322869195209,
+      "correct": true
+     },
+     "zils-mini/offset2/reversed": {
+      "label": "B",
+      "p": 0.8877239250315692,
+      "correct": true
+     },
+     "zils-mini/full": {
+      "label": "A",
+      "p": 0.940481235421458,
+      "correct": true
+     },
+     "zils-mini/full/reversed": {
+      "label": "B",
+      "p": 0.9345574188021344,
+      "correct": true
+     },
+     "d3-mini/offset2": {
+      "label": "A",
+      "p": 0.782483829848709,
+      "correct": true
+     },
+     "d3-mini/offset2/reversed": {
+      "label": "B",
+      "p": 0.6175589499387987,
+      "correct": true
+     },
+     "d3-mini/full": {
+      "label": "A",
+      "p": 0.8471084673579682,
+      "correct": true
+     },
+     "d3-mini/full/reversed": {
+      "label": "B",
+      "p": 0.8669088983780715,
+      "correct": true
+     },
+     "EpochEcho-4B/offset2": {
+      "label": "A",
+      "p": 0.8358543244435247,
+      "correct": true
+     },
+     "EpochEcho-4B/offset2/reversed": {
+      "label": "B",
+      "p": 0.6518088978728591,
+      "correct": true
+     },
+     "EpochEcho-4B/full": {
+      "label": "A",
+      "p": 0.835029453840404,
+      "correct": true
+     },
+     "EpochEcho-4B/full/reversed": {
+      "label": "B",
+      "p": 0.8287650413288327,
+      "correct": true
+     },
+     "torchcast-4B/offset2": {
+      "label": "A",
+      "p": 0.7873960028723087,
+      "correct": true
+     },
+     "torchcast-4B/offset2/reversed": {
+      "label": "B",
+      "p": 0.7286926991460589,
+      "correct": true
+     },
+     "torchcast-4B/full": {
+      "label": "A",
+      "p": 0.8017074069828185,
+      "correct": true
+     },
+     "torchcast-4B/full/reversed": {
+      "label": "B",
+      "p": 0.8079896553103808,
+      "correct": true
+     },
+     "rycerzes-4B/offset2": {
+      "label": "A",
+      "p": 0.6925142264241775,
+      "correct": true
+     },
+     "rycerzes-4B/offset2/reversed": {
+      "label": "A",
+      "p": 0.5659878319741501,
+      "correct": false
+     },
+     "rycerzes-4B/full": {
+      "label": "A",
+      "p": 0.7441021606361032,
+      "correct": true
+     },
+     "rycerzes-4B/full/reversed": {
+      "label": "B",
+      "p": 0.7094676445235648,
+      "correct": true
+     },
+     "nexus-4B/offset2": {
+      "label": "A",
+      "p": 0.6933653437193603,
+      "correct": true
+     },
+     "nexus-4B/offset2/reversed": {
+      "label": "A",
+      "p": 0.5766655739297046,
+      "correct": false
+     },
+     "nexus-4B/full": {
+      "label": "A",
+      "p": 0.7068222201054438,
+      "correct": true
+     },
+     "nexus-4B/full/reversed": {
+      "label": "B",
+      "p": 0.6178659385185804,
+      "correct": true
+     },
+     "Nullmega-LoRA/offset2": {
+      "label": "A",
+      "p": 0.7800915602411654,
+      "correct": true
+     },
+     "Nullmega-LoRA/offset2/reversed": {
+      "label": "B",
+      "p": 0.7556173817378734,
+      "correct": true
+     },
+     "Nullmega-LoRA/full": {
+      "label": "A",
+      "p": 0.7551554213004356,
+      "correct": true
+     },
+     "Nullmega-LoRA/full/reversed": {
+      "label": "B",
+      "p": 0.8990760217961192,
+      "correct": true
+     },
+     "shared": {
+      "label": "A",
+      "p": 0.7967331192331906,
+      "correct": true
+     }
+    }
+   }
+  ]
+ }
+}
