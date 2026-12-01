@@ -2,7 +2,7 @@
 
 Code and results for *One Offset, Many Models: A Weight-Space Audit of Decision Models*.
 
-**Paper (arXiv link coming soon)** · **[Project page](https://knoveleng.github.io/one-offset/)**
+**[Paper (arXiv)](https://arxiv.org/abs/2611.39674)** · **[Project page](https://knoveleng.github.io/one-offset/)**
 
 <p align="center">
   <img src="docs/assets/one_offset_summary.gif" width="720"
@@ -142,9 +142,12 @@ any evaluation item are dropped.
 
 ```bibtex
 @misc{dang2026oneoffset,
-  title  = {One Offset, Many Models: A Weight-Space Audit of Decision Models},
-  author = {Quy-Anh Dang and Chris Ngo},
-  year   = {2026},
-  url    = {https://knoveleng.github.io/one-offset/},
+      title={One Offset, Many Models: A Weight-Space Audit of Decision Models}, 
+      author={Quy-Anh Dang and Chris Ngo},
+      year={2026},
+      eprint={2611.39674},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2611.39674}, 
 }
 ```

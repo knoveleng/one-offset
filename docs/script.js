@@ -1,7 +1,7 @@
 // One Offset, Many Models project page. Every plotted value comes from data.js (DATA), which
 // scripts/paper/make_page_data.py writes from results/analysis; this file holds layout only.
 
-const ARXIV_URL = '';   // set to the arXiv abstract URL once the paper is online
+const ARXIV_URL = 'https://arxiv.org/abs/2611.39674';
 
 const C = { ours: '#2b6cb0', oursLight: '#8db3dd', rel: '#6b7280', relPt: '#9ca3af', rem: '#c0712b', ctrl: '#b8bdc6',
             ink: '#1a2230', ink2: '#475569', ink3: '#64748b', line: '#e2e8f0', grid: '#f1f5f9', tint: '#f6f8fb' };
